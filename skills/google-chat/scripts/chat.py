@@ -5,8 +5,8 @@ Run through dotenvx so secrets reach only this process (chat.sh does this):
   chat.sh auth                         one-off: browser consent, stores refresh token in secrets
   chat.sh spaces [filter]              list spaces/DMs you're in (name, type, display name)
   chat.sh read <space> [n]             last n messages (default 20), oldest first
-  chat.sh post <space> <text|->        post as Rufus; text is prefixed with the AI marker
-  chat.sh reply <space> <thread> <text|->   reply in an existing thread (thread = spaces/X/threads/Y)
+  chat.sh post <space> <text|-> [--image F]...   post as Rufus (AI marker appended); --image attaches a file (repeatable)
+  chat.sh reply <space> <thread> <text|-> [--image F]...   reply in an existing thread (thread = spaces/X/threads/Y)
   chat.sh dm <email> <text|->          DM a person (finds or creates the DM)
 
 <space> is a resource name (spaces/AAAA...) or a case-insensitive display-name match.
@@ -94,6 +94,23 @@ class Chat:
             if not tok:
                 return out
 
+    def upload(self, space, path):
+        """Upload a file to a space; returns the attachment for a message's 'attachment' list."""
+        import mimetypes
+        b = "chatupload" + pysecrets.token_hex(8)
+        meta = json.dumps({"filename": os.path.basename(path)})
+        ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
+                f"--{b}\r\nContent-Type: {ctype}\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{b}--\r\n".encode()
+        req = urllib.request.Request(
+            "https://chat.googleapis.com/upload/v1/" + space + "/attachments:upload?uploadType=multipart",
+            data=body, method="POST", headers={**self.h, "Content-Type": f"multipart/related; boundary={b}"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            sys.exit(f"HTTP {e.code} uploading {path}: {e.read().decode()[:500]}")
+
     def resolve(self, space):
         if space.startswith("spaces/"):
             return space
@@ -165,6 +182,11 @@ def main():
         print(__doc__)
         return
     cmd, a = a[0], a[1:]
+    images = []
+    while "--image" in a:
+        i = a.index("--image")
+        images.append(a[i + 1])
+        del a[i:i + 2]
     if cmd == "auth":
         return cmd_auth()
     c = Chat()
@@ -181,11 +203,17 @@ def main():
             show(m)
     elif cmd == "post":
         sp = c.resolve(a[0])
-        m = c.post(sp + "/messages", {"text": text_arg(a[1])})
+        body = {"text": text_arg(a[1])}
+        if images:
+            body["attachment"] = [c.upload(sp, f) for f in images]
+        m = c.post(sp + "/messages", body)
         print("posted", m["name"])
     elif cmd == "reply":
         sp = c.resolve(a[0])
-        m = c.post(sp + "/messages", {"text": text_arg(a[2]), "thread": {"name": a[1]}},
+        body = {"text": text_arg(a[2]), "thread": {"name": a[1]}}
+        if images:
+            body["attachment"] = [c.upload(sp, f) for f in images]
+        m = c.post(sp + "/messages", body,
                    {"messageReplyOption": "REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD"})
         print("posted", m["name"])
     elif cmd == "dm":
