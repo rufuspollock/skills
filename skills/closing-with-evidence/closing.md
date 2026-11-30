@@ -1,6 +1,6 @@
 # Closing, per tracker
 
-Read when closing an item whose done-when items are all ✅ (or waived by the owner), or when writing evidence into a Beads or GitHub issue. The same outcome words apply everywhere, from Rufus's Tao [Issues](https://tao.rufuspollock.com/Issues) page: `FIXED` (delivered), `WONTFIX`, `DUPLICATE`, `INVALID` (closed without delivering), each followed by a short why with links.
+Read when closing an item whose done-when items are all ✅ (or ✅ ❌ / 🚚 by the owner's decision), or when writing evidence into a Beads or GitHub issue. The same outcome words apply everywhere, from Rufus's Tao [Issues](https://tao.rufuspollock.com/Issues) page: `FIXED` (delivered), `WONTFIX`, `DUPLICATE`, `INVALID` (closed without delivering), each followed by a short why with links.
 
 ## Project records (portfolio repos)
 
@@ -19,7 +19,7 @@ status_notes:
 - Open beads for the project (`bd list --label=project:<slug> --status=open`, or the `beads:` list in front matter): close the done ones with evidence, move the rest to a follow-up, or ask.
 - Commit with a message that says what was checked, e.g. `2628 Zoom: closed, evidence per done_when item`.
 
-Partial example, left open: farm fruit trees (life-itself/ops-france, `projects/2608-fruit-tree-planting.md`, commit `c39de9b`): two ◐ items (purchase noted from Rufus, no receipt or list linked), two ❌.
+Partial example, left open: farm fruit trees (life-itself/ops-france, `projects/2608-fruit-tree-planting.md`, commit `c39de9b`): two 🚧 items (purchase noted from Rufus, no receipt or list linked), two not started. It predates the espanso-style marks (it uses `◐` and `❌ not yet`).
 
 ## Beads
 
@@ -37,7 +37,7 @@ bd close ops-an4 -r "FIXED. Scheduled runs on time: https://github.com/life-itse
 1. Edit the description: tick each `## Acceptance` item and add bold evidence after it, so the state is readable without the thread:
 
    ```markdown
-   * [x] FAQ section at the end of the Onboarding Guide **Done: [FAQ](https://…/onboarding#faq), commit abc1234**
+   * [x] FAQ section at the end of the Onboarding Guide **✅2026-12-03 [FAQ](https://…/onboarding#faq), commit abc1234**
    ```
 
 2. Close with a comment that starts with the outcome word:
