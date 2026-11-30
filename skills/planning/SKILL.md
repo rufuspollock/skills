@@ -62,11 +62,21 @@ Treat `status: next` as explicitly selected near-term work and `status:
 in-progress` as work already underway; do not promote `backlog` or `someday`
 items without a planning decision.
 
-**Do not** scan outside this repo unless the user changes scope. **Do not** reference dead paths (`projects.md`, `.taskgraph/`, `INBOX.md` — retired 2026-08-21). Planning-repository `bd` is the source of truth for project-level task state; use `plan-for-delegation`'s read-only `ready` mode after a recent sweep when the question is what is currently claimable. If the needed lane has not been reconciled recently, offer a sweep rather than treating a stale queue as authoritative.
+**Do not** scan outside this repo unless the user changes scope; the one standing exception is the linked team portfolio's week note and project cache, read through the whole-portfolio view (see Weekly order). **Do not** reference dead paths (`projects.md`, `.taskgraph/`, `INBOX.md` — retired 2026-08-21). Planning-repository `bd` is the source of truth for project-level task state; use `plan-for-delegation`'s read-only `ready` mode after a recent sweep when the question is what is currently claimable. If the needed lane has not been reconciled recently, offer a sweep rather than treating a stale queue as authoritative.
 
 **External tasks.** When a chosen project's detailed tasks live elsewhere, do not
 try to fetch them. Surface the project's `github` / `tracker` / `url` and ask the
 user to name the next concrete action.
+
+## Weekly order
+
+Where the repo links a team portfolio (for Rufus: Life Itself, `~/src/life-itself/planning`; named in the repo's `docs/workflow.md`), the week runs in three steps, each in its own repo:
+
+1. **Team weekly planning** in the team repo (its own `planning` skill, weekly planning mode). Writes the team week note `weeks/<Monday>.md` with owners.
+2. **Personal sweep** here: `plan-for-delegation` sweep mode, project-level. It reads the team week note's rows that name the user, plus the whole-portfolio view (`node scripts/whole-portfolio.mjs`), and never imports the team backlog.
+3. **Week plan** here (week mode below), from the sweep's ranked projects plus the team commitments.
+
+If step 1 hasn't run this week, say so and offer it first; carry on only on the user's say-so, marking team rows as last week's.
 
 ---
 
@@ -75,13 +85,13 @@ user to name the next concrete action.
 Goal: a small, calendar-aware week plan at **project/initiative level**. Not a
 portfolio review — extract the few themes that matter this week.
 
-Read: context core, focus on recent `week/*.md`, a scoped `plan-for-delegation` ready query when a recent sweep exists, local Beads for selected linked workspaces when present, then any legacy `NEXT.md` only where a workspace has no Beads yet, and a sample of the `projects/` that look live. Pull the week's calendar.
+Read: context core, focus on recent `week/*.md`, and this week's project sweep with its team section (see Weekly order). With a sweep from this week, that is enough: don't re-read linked Beads or run a ready query. Without one, offer a sweep; if declined, read a scoped `plan-for-delegation` ready query, local Beads for selected linked workspaces when present (legacy `NEXT.md` only where a workspace has no Beads yet), and a sample of the `projects/` that look live. Pull the week's calendar.
 
 Interactive flow — **one question at a time**:
 
 1. **Frame from the calendar (briefly).** Use the calendar only for (a) total capacity this week (travel, gatherings, low-capacity days) and (b) the major meetings worth flagging. Skip unconfirmed invites, standups, and meetings that are just part of a project's work (e.g. a launch call belongs under that project). Ask about anything that changes capacity (e.g. a multi-day event: attending?).
-2. **Project selection.** Propose a shortlist of 3-5 likely live areas from the
-   repo. Ask which 3-5 to focus on. Allow add / remove / rename.
+2. **Project selection.** Count the team commitments that name the user as already-chosen load, and list them in one line. Then propose a shortlist of 3-5 personal projects from the sweep's top ranks (or, with no sweep, likely live areas from the
+   repo). Ask which 3-5 to focus on. Allow add / remove / rename.
 3. **Goal selection.** For each chosen area, suggest 1-2 candidate outcomes from
    the project files. Ask to confirm/edit. Bias to one goal if capacity is tight.
 4. **Task selection (light).** For each goal, suggest a short list of concrete

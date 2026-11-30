@@ -12,38 +12,35 @@ metadata:
 Three modes:
 
 - **spec** (default) — selected item or rough description → recorded specification stub → SCQ → issue tree → draft task specs → further repo-local design as needed.
-- **sweep** — "what should I do next?" — rank the whole portfolio into
-  delegatable-to-AI / needs-you / needs-definition lanes, computed fresh
-  each time.
+- **sweep** — "what should I do next?" — rank the portfolio's **projects** (one row per project, not per bead) into delegatable-to-AI / AI-collaborative / gated-on-you / needs-definition lanes, computed fresh each time. Beads are the evidence for each project row.
 - **ready** — "what is claimable now?" — return a read-only, scoped queue from reconciled Beads state.
 
 ## Mode: sweep
 
-As of 2026-08-21 this is an **audit**, not a derivation. Actionable task
-state lives in `bd`, not in project frontmatter or prose — see
-the [data model](../portfolio/data-model.md#tasks-beads).
-The sweep's job is to read what `bd` already claims, spot-check the claims
-that are old enough or important enough to doubt, and propose corrections —
-not to re-derive every lane assignment from scratch every time. Apply those corrections only when the user has authorized the reconciliation. Phase 1 of
-that design did this by hand once: read 9 projects against their real
-sources, found 6 materially stale. That's the failure mode this mode now
-exists to catch on an ongoing basis, cheaply.
+**The unit is the project.** Since 2026-11-30 the sweep ranks projects, not beads: a bead list is too fine to choose a week from (Rufus, 23 Nov). Each row is one project; its open beads are the evidence for which lane it sits in, whether its next action is real, and whether it is stale. Actionable task state still lives in `bd`, not in project frontmatter or prose — see the [data model](../portfolio/data-model.md#tasks-beads).
 
-**Step 1 — read the two layers.**
+It is an **audit**, not a derivation: read what `bd` already claims, spot-check the claims old enough or important enough to doubt, and propose corrections. Apply them only when the user has authorized the reconciliation. (Phase 1 of the 2026-08-21 design read 9 projects against their real sources and found 6 materially stale; this mode exists to catch that cheaply.)
+
+**Weekly order.** Where the repo has a linked team portfolio (for Rufus: Life Itself, `~/src/life-itself/planning`, see the repo's `docs/workflow.md`), its own weekly planning runs **first**, in its own repo; then this sweep; then the week plan (`planning` week mode). The team's week note is one input here, read-only: the rows that name the user and their links. Never import the team's backlog (e.g. `lip-*` beads) into this sweep or create pointer beads for it.
+
+**Step 0 — whole-portfolio view.** If the repo has `scripts/whole-portfolio.mjs`, run `node scripts/whole-portfolio.mjs --week <Monday> --out portfolio/whole-portfolio.md`. It joins the personal `portfolio/index.js` and the team's project cache into one read-only table, and lifts the team week note's rows that name the user (rows they lead, rows they support, and their line under People). Show its **Warnings** first. If the team week note for this Monday is missing, offer to run the team's weekly planning first; if the user says go on, carry on and mark the team section as last week's.
+
+**Step 1 — read the layers.**
 
 - `portfolio/index.js` (`globalThis.PORTFOLIO_INDEX`; regenerate with
   `node scripts/build-index.js` if stale) — `status`, `due`, `tickler`,
   `parent` for every project/initiative/idea.
 - `bd list --label-pattern 'project:*' --all` — every project-linked task
-  entry. Each carries `project:<slug>` plus `kind:plan`/`kind:run` (needs a
+  entry, grouped by its `project:<slug>` label. Each carries `kind:plan`/`kind:run` (needs a
   plan first, or ready to execute) and `who:ai`/`who:collab`/`who:rufus`
   (AI finishes it unattended; AI drafts with Rufus steering live; or gated
   on Rufus's review/decision/hands/relationship). Blocking is a `bd dep` edge —
   `bd blocked` shows what's gated and by what.
 - For each selected linked workspace that exists locally, refresh it before trusting its task state: run `git -C <workspace> fetch --prune`, inspect branch status, and run `git -C <workspace> pull --ff-only` only when the checkout is clean and simply behind its tracked remote. Do not pull a dirty or diverged checkout; report it as stale and inspect the remote tracker/source instead. Then check for `.beads`. When present, inspect its local Beads (`bd -C <workspace> list` and, when useful, `bd -C <workspace> blocked`) as that repo's primary task state. Check its `focus`-labelled beads first. When `.beads` is absent, the linked tracker or the project body is the source to inspect; a legacy `NEXT.md` is supporting context only and the workspace should be flagged for migration to Beads.
+- The team section from Step 0 (if any): commitments the user already has this week. Treat them as fixed load when ranking, not as candidates to reconcile.
 
-**Step 2 — candidate pool.** `status: next|in-progress|backlog|someday` from
-the index, excluding `paused` items whose `tickler` is in the future
+**Step 2 — candidate pool.** Personal projects only: `status: next|in-progress|backlog|someday` from
+this repo's `portfolio/index.js`. Team projects in the whole-portfolio table (even those owned by the user) are context, not candidates: ranking them belongs to the team's own planning, excluding `paused` items whose `tickler` is in the future
 (deliberately deferred — see the [data model](../portfolio/data-model.md)). Wider than just
 `next|in-progress` on purpose — genuinely important work often isn't
 labeled `next` yet.
@@ -64,9 +61,7 @@ labeled `next` yet.
   it's genuinely being pulled forward this sweep. Absence of a bd entry is
   itself the correct signal for inert backlog; don't manufacture one.
 
-**Place each candidate with open bd entries in exactly one lane** (a
-project with entries split across kind/who still lands in one lane — pick
-by its most actionable open entry):
+**Place each candidate project in exactly one lane** (a project with entries split across kind/who still lands in one lane — pick by its most actionable open entry; name that entry in the row; most actionable = unblocked first, then `who:ai` > `who:collab` > `who:rufus`). Backlog/someday projects get a row only if they have an open entry or are being pulled forward this week:
 
 1. **Delegatable to AI** — has an open bd entry with `who:ai` (AI can
    finish it unattended, whether `kind:run` or a `kind:plan` feasibility /
@@ -80,24 +75,29 @@ by its most actionable open entry):
    per Step 3's second bullet). A blank spot is information, don't drop it
    silently.
 
-**Rank within the three "ready" lanes** (Delegatable, AI-collaborative, Gated on you) — computed
+**Rank within the three "ready" lanes** (order the rows by rank, top first) (Delegatable, AI-collaborative, Gated on you) — computed
 fresh every sweep, never stored as a field (it goes stale the way a
 hand-maintained priority list always does):
 (a) friction — how little stands between this item and being actionable,
 lowest first; (b) real deadlines or decay risk (`due`/`tickler`, a `bd`
 priority, data that could be lost, a stalled launch); (c) leverage —
-unblocks other work (check `bd blocked`) or ships something visible. Say
+unblocks other work (check `bd blocked`) or ships something visible. Weigh the team commitments from Step 1 as load: a week already full of team work lifts low-friction delegatable items and drops new collaborative ones. Say
 which criterion is doing the work for the top few — don't just present a
 bare ranking.
 
-**Report in the [reply shape](../../docs/reply-shape.md).** Open with a summary: the 1–3 things to do next and why. Then **You:** at most 3 items that need the user's decision or a session with them, each with a recommendation. Name projects and tasks in plain words, with IDs in brackets. The full table comes after that, or in the sweep's dated file if it is long: one row per item, grouped by lane:
+**Report in the [reply shape](../../docs/reply-shape.md).** Open with a summary: the 1–3 things to do next and why. Then **You:** at most 3 items that need the user's decision or a session with them, each with a recommendation. Name projects and tasks in plain words, with IDs in brackets. Then, in this order, or in the sweep's dated file if long:
 
-| Lane | Project | bd entry | Why ranked here | Suggested next |
-|---|---|---|---|---|
-| Delegatable | [[project-slug]] | pl-xxx | low friction, `due` in 3d | run it |
-| AI-collaborative | [[project-slug]] | pl-zzz | gates two delegatable tasks | book a session |
-| Gated on you | [[project-slug]] | pl-yyy | high leverage, blocks two others | decide |
-| Needs definition | [[project-slug]] | — | `status: next`, no bd entry, no source next action | define a next action |
+1. **Team this week** (if a team week note was read): one line per row that names the user, with its outcome and link. Copied from the note, not re-planned.
+2. **Projects**: one row per project, grouped by lane:
+
+| Lane | Project | Initiative | Next (bd entry) | Why ranked here | Suggested next |
+|---|---|---|---|---|---|
+| Delegatable | [[project-slug]] | initiative | pl-xxx (+2 more) | low friction, `due` in 3d | run it |
+| AI-collaborative | [[project-slug]] | initiative | pl-zzz | gates two delegatable tasks | book a session |
+| Gated on you | [[project-slug]] | initiative | pl-yyy | high leverage, blocks two others | decide |
+| Needs definition | [[project-slug]] | initiative | — | `status: next`, no bd entry, no source next action | define a next action |
+
+Active projects in no lane (all their entries blocked or deferred) get one line under the table naming the blocker, so every active project is accounted for.
 
 **Offer reconciliation changes, don't act without confirmation.** Recommend one batch ("apply 1 and 3 now") rather than asking about each change:
 1. Run spec mode on chosen Delegatable candidates.
