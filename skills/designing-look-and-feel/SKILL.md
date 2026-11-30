@@ -10,6 +10,8 @@ metadata:
 
 # Designing look and feel
 
+Standing preferences (no captions by default, and so on) are in [principles.md](principles.md). Read them before any mockup or build.
+
 ## The cycle (any design work)
 
 Rufus's process, from the slides kit (2026-10-31), where skipping steps cost three rounds:
