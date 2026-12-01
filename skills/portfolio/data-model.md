@@ -69,6 +69,7 @@ repo use it (or the local data model); don't invent one.
 | `collaborators` | list of people with a real, current role besides the owner (owner not repeated) |
 | `phase` | `inbox` · `shaping` · `shipping` · `sharing` |
 | `start` / `end` | `YYYY` or `YYYY-MM-DD` — when the work really started / ended, if different from `created` / `completed` |
+| `done_when` | what counts as finished: a list of items (see Done when); a single string is fine until there is evidence to record |
 | `due` | `YYYY-MM-DD` real deadline |
 | `tickler` | `YYYY-MM-DD` resurface date (see Tickler) |
 | `completed` | `YYYY-MM-DD`, set when `status` becomes `done` |
@@ -116,8 +117,21 @@ and `idea` are `someday`; `active` is `in-progress`.
 **resolution** — `fixed` (default for `done`) · `wontfix` · `duplicate` ·
 `superseded`. Free text allowed for nuance.
 
-**Closing:** `done` → add `completed` and `resolution: fixed`. `superseded` →
+**Closing:** check every `done_when` item first (see Done when). `done` → add `completed` and `resolution: fixed`. `superseded` →
 add `superseded_by`. Close or move the item's open Beads tasks too.
+
+## Done when
+
+`done_when` lives only in front matter; there is no `## Done when` body section. Each item can carry `status` (`done` · `wontfix` · `in-progress` · `blocked` · `moved`; none = not started), `checked` (date of the last check) and `evidence` (link or note). Close the project only when every item is `done`, `wontfix` or `moved`, with evidence; the `closing-with-evidence` skill has the full rules.
+
+```yaml
+done_when:
+  - item: "Someone is told when a run fails."
+    status: done
+    checked: 2026-11-30
+    evidence: "GitHub failed-run email (commit 79a9563)"
+  - item: "Weekly runs reach the archive with no manual steps."
+```
 
 ## Status notes
 

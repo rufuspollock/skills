@@ -1,6 +1,6 @@
 # Closing, per tracker
 
-Read when closing an item whose done-when items are all ✅ (or ✅ ❌ / 🚚 by the owner's decision), or when writing evidence into a Beads or GitHub issue. The same outcome words apply everywhere, from Rufus's Tao [Issues](https://tao.rufuspollock.com/Issues) page: `FIXED` (delivered), `WONTFIX`, `DUPLICATE`, `INVALID` (closed without delivering), each followed by a short why with links.
+Read when closing an item whose done-when items are all `done`, `wontfix` or `moved`, or when writing evidence into a Beads or GitHub issue. The same outcome words apply everywhere, from Rufus's Tao [Issues](https://tao.rufuspollock.com/Issues) page: `FIXED` (delivered), `WONTFIX`, `DUPLICATE`, `INVALID` (closed without delivering), each followed by a short why with links.
 
 ## Project records (portfolio repos)
 
@@ -11,7 +11,7 @@ status: done
 completed: 2026-12-03
 resolution: fixed
 status_notes:
-  - "2026-12-03 — Closed: all done-when items evidenced (see Done when). Mon 30 Nov and Thu 3 Dec runs on time (Rufus and Claude)."
+  - "2026-12-03 — Closed: all done-when items evidenced (see done_when). Mon 30 Nov and Thu 3 Dec runs on time (Rufus and Claude)."
 ```
 
 - Not delivered: `status: dropped` with `resolution: wontfix`, or `superseded` with `superseded_by`; the status note says why. Done-when evidence is still useful for what *was* delivered.
@@ -19,7 +19,7 @@ status_notes:
 - Open beads for the project (`bd list --label=project:<slug> --status=open`, or the `beads:` list in front matter): close the done ones with evidence, move the rest to a follow-up, or ask.
 - Commit with a message that says what was checked, e.g. `2628 Zoom: closed, evidence per done_when item`.
 
-Partial example, left open: farm fruit trees (life-itself/ops-france, `projects/2608-fruit-tree-planting.md`, commit `c39de9b`): two 🚧 items (purchase noted from Rufus, no receipt or list linked), two not started. It predates the espanso-style marks (it uses `◐` and `❌ not yet`).
+Partial example, left open: farm fruit trees (life-itself/ops-france, `projects/2608-fruit-tree-planting.md`, commit `c39de9b`): two items partly shown (purchase noted from Rufus, no receipt or list linked), two not started. It predates the front-matter format: its evidence is in a body list.
 
 ## Beads
 
@@ -51,4 +51,4 @@ bd close ops-an4 -r "FIXED. Scheduled runs on time: https://github.com/life-itse
    For WONTFIX, DUPLICATE or INVALID also add the matching label and use `--reason "not planned"` (or `duplicate`).
 3. Closed by a merged PR with `Fixes #n`: no extra comment needed if the PR links the evidence.
 
-Who closes: in Rufus's own and Life Itself repos, close project records and beads yourself once all items are ✅. GitHub comments notify people, so post them only when the user asked you to close that issue; in repos you don't own, or with outside participants, ask first.
+Who closes: in Rufus's own and Life Itself repos, close project records and beads yourself once every item is `done`, `wontfix` or `moved`. GitHub comments notify people, so post them only when the user asked you to close that issue; in repos you don't own, or with outside participants, ask first.

@@ -14,7 +14,7 @@ Nothing is closed on belief. Before an item is marked done, every done-when item
 
 ## 1. Find the done-when items
 
-- **Project record:** the `## Done when` list in the body, or the front matter `done_when`. Evidence goes wherever the done-when lives (step 3); don't move it.
+- **Project record:** front matter `done_when`, the one place it lives. If it is still one string, split it into a list of items, clauses copied verbatim (no new claims). If the body has a `## Done when` section, move its items and any evidence into the front matter list and delete the section.
 - **Beads issue:** acceptance criteria (`bd show <id>`), else the description.
 - **GitHub issue:** the `## Acceptance` checklist, else the job story.
 - None: stop and propose one to the owner. Don't certify against your own guess.
@@ -24,45 +24,43 @@ Nothing is closed on belief. Before an item is marked done, every done-when item
 Open the artefact that would show it. A past status note, a closed child bead or someone's memory is not proof when an artefact exists.
 
 - **Link** to the thing itself: page, Drive folder, commit or PR, Action run, sent email or chat message, receipt. If the link expires or needs a login others lack (Action logs, admin pages), also write the figure or commit a screenshot.
-- **Factual note** (what, who said it, date): ✅ only when no artefact should exist (a tree is in the ground, a verbal agreement). If one should (receipt, list), the item stays 🚧 until it is linked. "Confirmed in another chat" is not a note: it needs who, where and when.
+- **Factual note** (what, who said it, date): `done` only when no artefact should exist (a tree is in the ground, a verbal agreement). If one should (receipt, list), the item stays `in-progress` until it is linked. "Confirmed in another chat" is not a note: it needs who, where and when.
 - **Recurring items** ("runs weekly"): the last two scheduled runs, each on time (within an hour of schedule) and doing real work. A run that processed nothing shows only that the schedule fired.
-- **Read what the evidence says.** A run marked "ok" whose log says "9 left in Zoom" stays 🚧 until explained.
-- **Silent failures:** if it broke, would anyone know? If not, that is a gap: 🚧 until covered.
+- **Read what the evidence says.** A run marked "ok" whose log says "9 left in Zoom" stays `in-progress` until explained.
+- **Silent failures:** if it broke, would anyone know? If not, that is a gap: `in-progress` until covered.
 
-## 3. Write the evidence next to each item
+## 3. Write the evidence on each item
 
-Marks follow Rufus's espanso snippets: bold, emoji, date of the check, then the evidence.
+Each `done_when` item gets `status`, `checked` (date of your check) and `evidence` (link or note; Markdown links are fine). One status per item, the least finished of its parts. An item with no `status` is not started.
 
-- `**✅2026-11-30 <link or note>**` done and shown.
-- `**✅2026-11-30 ❌ <why>**` closed without doing it: we decided not to (wontfix).
-- `**🚧2026-11-30 <what is shown; what is missing>**` in progress, partly shown, or claimed but not yet evidenced.
-- `**⛔2026-11-30 <blocker>**` blocked. `**🚚2026-11-30 <where>**` moved to another project or bead (link it).
-- No mark: not started. There is no "not yet" mark.
-
-One mark per item, the least finished of its parts.
-
-**Body list** (default): on the same line as the item.
-
-```markdown
-- New recordings reach the raw content store automatically each week. **🚧2026-11-30 [run 26 Nov](https://github.com/…/runs/45859995500) clean but 10.5 h late and archived 0 files; Mon 30 Nov 06:00 UTC run had not started by 16:21 UTC**
-```
-
-**Front matter only:** turn `done_when` into a list, its clauses copied verbatim (no new claims), each with an `evidence` subitem:
+| `status` | Means | Espanso mark |
+|---|---|---|
+| `done` | done, and the evidence shows it | ✅ |
+| `wontfix` | decided not to do it; evidence says why and who decided | ✅ ❌ |
+| `in-progress` | partly done or partly shown, or claimed but not evidenced; say what is missing | 🚧 |
+| `blocked` | waiting on something; say what | ⛔ |
+| `moved` | moved to another project or bead; link it | 🚚 |
 
 ```yaml
 done_when:
-  - item: "The backlog is archived and cleared from Zoom with cloud recording back on."
-    evidence: "🚧2026-11-30 run 45801101243: 87 files verified, 0 left in Zoom; Zoom storage and cloud recording not shown"
+  - item: "New recordings reach the raw content store automatically each week, verified, with no manual steps."
+    status: in-progress
+    checked: 2026-11-30
+    evidence: "[run 26 Nov](https://github.com/life-itself/ops/actions/runs/45859995500) clean but 10.5 h late and archived 0 files; Mon 30 Nov 06:00 UTC run had not started by 16:21 UTC"
+  - item: "Someone is told when a run fails."
+    status: done
+    checked: 2026-11-30
+    evidence: "GitHub failed-run email (commit 79a9563)"
 ```
 
-Beads with no record → `bd update <id> --append-notes`; GitHub issue → after each acceptance item in the description (see [closing.md](closing.md)).
+Beads issues and GitHub issues have no front matter: use the espanso marks there, bold on the item's line, e.g. `**✅2026-11-30 [FAQ](https://…), commit abc1234**` (details in [closing.md](closing.md)).
 
 ## 4. Decide
 
-- **Every item ✅ (or ✅ ❌, or 🚚 with a link):** close (step 5).
+- **Every item `done`, `wontfix` or `moved`:** close (step 5).
 - **Anything else:** do not close. Save the evidence anyway, add a dated status note naming what is missing and what would close it, and tell the owner (the record's `owner`, else the person who asked). Example: "Not closed: Mon 30 Nov run missing; Zoom storage unchecked. Close once two scheduled runs land on time and storage is confirmed."
-- **Owner closes anyway:** only the owner can decide an item won't be done. Record it on the item, e.g. `**✅2026-12-02 ❌ deer fencing covers it (Rufus)**`, or move it with 🚚 to a follow-up project or bead.
-- **Already marked done but evidence fails:** don't reopen silently. Write the evidence, then tell the owner what is missing and recommend reopening or recording ✅ ❌ on the open items; reopen only on their yes.
+- **Owner closes anyway:** only the owner can decide an item won't be done. Record it on the item: `status: wontfix`, `evidence: "deer fencing covers it (Rufus, 2 Dec)"`, or `status: moved` with a link to the follow-up project or bead.
+- **Already marked done but evidence fails:** don't reopen silently. Write the evidence, then tell the owner what is missing and recommend reopening or marking the open items `wontfix`; reopen only on their yes.
 
 Don't edit the done-when to make it pass; changing it is the owner's decision, recorded in a status note.
 

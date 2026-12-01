@@ -19,3 +19,7 @@ Not yet re-run with the second draft.
 ## 2026-11-30: marks and placement revised (Rufus)
 
 Marks now follow Rufus's espanso snippets (`dotfiles/espanso/match/base.yml`): ✅ done, ✅ ❌ decided not to do (wontfix), 🚧 in progress or not yet evidenced, ⛔ blocked, 🚚 moved; no mark = not started (◐, ⚠️ and "❌ not yet" dropped). Evidence goes in bold on the same line as a body done-when item, or as an `evidence` subitem when done_when is in front matter. In the new marks the Zoom dry run above would read 🚧 / 🚧 / 🚧.
+
+## 2026-12-01: front matter only (Rufus)
+
+Rufus chose one place for done-when: front matter, as a list of items with `status` (done, wontfix, in-progress, blocked, moved), `checked` and `evidence`. No body section, so no drift. The espanso marks stay for Beads and GitHub issues. Portfolio data model updated to match. Planning scripts (life-itself/planning) still expect a string: separate change.
