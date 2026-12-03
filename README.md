@@ -30,6 +30,7 @@ Or clone the repo and symlink `skills/<name>` into `~/.claude/skills/` and `~/.a
 | [portfolio](skills/portfolio/SKILL.md) | Add to, update and tidy a project/initiative portfolio. *Repo-bound (planning repo).* |
 | [project-planning](skills/project-planning/SKILL.md) | Plan big or new work properly: interview-style SCQ and issue tree, sign-off, then hand off to a Logical Thinking Process session. |
 | [project-status-report](skills/project-status-report/SKILL.md) | Report where a Beads + LTP project stands: TL;DR, a goal-tree table, one ASCII dependency graph per track, asks and decisions. *Draft.* |
+| [images-for-posts](skills/images-for-posts/SKILL.md) | Find and prepare an image for a post (Wikimedia Commons or fair use), caption it with what it shows, and put photo credits at the end of the article. *Draft.* |
 | [research-note](skills/research-note/SKILL.md) | Write a note about a person or field: pick the depth first (quick stub by default), or go deeper with a question tree, tiered evidence, a fact-check subagent and a credited portrait. *Draft.* |
 | [tool-evaluation](skills/tool-evaluation/SKILL.md) | Choose a tool or find alternatives to one: job stories, 3–5 weighted criteria, a scored shortlist with the current tool as baseline, one pick plus a backup, and a trial plan. From [Tool Evaluation](https://tao.rufuspollock.com/Tool+Evaluation). *Draft.* |
 

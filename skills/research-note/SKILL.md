@@ -84,8 +84,8 @@ mine."
 3. Store a local copy, resized for 2× display (`cwebp -q 80 -resize 640 0
    in.jpg -o out.webp` for a 320px slot), in the repo's images folder.
 4. Portraits are tall: use `<img src="…" alt="…" width="320" />`, not `![]()`.
-5. Credit in an italic caption below:
-   `*<What it shows>. Photo: <author>, [<licence>](<licence URL>), via [Wikimedia Commons](<file page>).*`
+5. Caption it with what it shows; put the credit at the end of the note, not in the caption (see the `images-for-posts` skill):
+   `*Photo: <author>, [<licence>](<licence URL>), via [Wikimedia Commons](<file page>).*`
 
 Fair use is generally fine for a commentary note, but credit the source anyway.
 
