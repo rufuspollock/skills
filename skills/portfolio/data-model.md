@@ -38,7 +38,9 @@ The **type** of an item is its folder. There is no `type` field.
 - **Projects:** `projects/YYNN-<kebab-title>.md`. `YY` = creation year; `NN` =
   highest number for that year in this repo + 1, starting at `01`. The repo
   (or its Beads prefix) scopes the number. Older `YYYY-<slug>.md` files are
-  legacy: leave them, and don't count them when numbering.
+  legacy: leave them, and don't count them when numbering. Numbers are stable:
+  keep them through renames and closes, never reuse one, and recheck just
+  before committing in case another session took it.
 - **Ideas:** semantic slug.
 - An item's **slug** is its filename stem. Links and labels use it.
 
@@ -60,6 +62,7 @@ repo use it (or the local data model); don't invent one.
 
 | Field | Notes |
 |---|---|
+| `owner` | the one person responsible for the item and the one to ask (the "source"): a person slug, not a list of everyone involved |
 | `parent` | `"[[initiative-slug]]"` — containment. Projects almost always have one |
 | `tags` | list; also used for theme and organisation (not hierarchy) |
 | `github` | repo URL |
@@ -113,6 +116,13 @@ to it as `- [[projects/<file-stem>|Title]]`.
 `dropped` (actively abandoned) · `archived` (old, kept for the record). A
 non-empty `resolution` also means closed. Only these values: `parked`, `icebox`
 and `idea` are `someday`; `active` is `in-progress`.
+
+Pick between the three quiet states by the facts: `paused` = a deliberate
+pause with a trigger or date for resuming (add `tickler`); `archived` = dormant
+with no plan to return, without claiming it failed or succeeded; `someday` =
+speculative, closer to an idea than a commitment. Ongoing light upkeep with no
+active development is `paused`, with the upkeep in `status_notes`; don't invent
+a new status for a one-off nuance.
 
 **resolution** — `fixed` (default for `done`) · `wontfix` · `duplicate` ·
 `superseded`. Free text allowed for nuance.
