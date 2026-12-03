@@ -1,6 +1,6 @@
 ---
 name: planning
-description: AI-guided planning for this repo at three altitudes — week, day, and "what do I do right now". Live-reads the portfolio (projects/, initiatives/, week/, day/, bd inbox, `focus` beads) and the Google Calendar, then runs a low-friction interactive session and writes the plan. Use when planning the week, planning a day, or deciding what to work on next.
+description: AI-guided planning for this repo at three altitudes — week, day, and "what do I do right now". Live-reads the portfolio (projects/, initiatives/, week/, day/, bd inbox, `focus` beads) and the Google Calendar, then runs a low-friction interactive session and writes the plan. Use when planning the week, planning a day, or deciding what to work on next in a personal planning repo. Not for Life Itself team planning (in life-itself/planning use its team-planning skill).
 license: Proprietary
 metadata:
   author: rgrp
@@ -72,7 +72,7 @@ user to name the next concrete action.
 
 Where the repo links a team portfolio (for Rufus: Life Itself, `~/src/life-itself/planning`; named in the repo's `docs/workflow.md`), the week runs in three steps, each in its own repo:
 
-1. **Team weekly planning** in the team repo (its own `planning` skill, weekly planning mode). Writes the team week note `weeks/<Monday>.md` with owners.
+1. **Team weekly planning** in the team repo (its `team-planning` skill, weekly planning mode). Writes the team week note `weeks/<Monday>.md` with owners.
 2. **Personal sweep** here: `plan-for-delegation` sweep mode, project-level. It reads the team week note's rows that name the user, plus the whole-portfolio view (`node scripts/whole-portfolio.mjs`), and never imports the team backlog.
 3. **Week plan** here (week mode below), from the sweep's ranked projects plus the team commitments.
 
