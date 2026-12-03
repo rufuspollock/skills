@@ -1,6 +1,6 @@
 ---
 name: portfolio
-description: Add to, update, and garden the project/initiative portfolio in this repo (initiatives/, projects/, ideas/). One skill, three modes — add a new initiative or project, refresh a project's next actions, or run a hygiene sweep over the whole portfolio. Use when creating a project/initiative, capturing next actions, or doing periodic portfolio cleanup.
+description: Add to, update, close and garden the project/initiative portfolio in this repo (initiatives/, projects/, ideas/). Use when creating a project or initiative, capturing or refreshing next actions, pausing or closing a project, or doing periodic portfolio cleanup or reconciliation.
 license: Proprietary
 metadata:
   author: rgrp
@@ -27,17 +27,20 @@ context; keep it light; omit empty fields.**
 **Before writing anything, read [data-model.md](data-model.md)** (folders,
 naming, frontmatter, status words, tasks in Beads, new-repo setup). Then check
 for the repo's own `docs/data-model.md`: it adds to or overrides the generic
-model, and wins where they differ.
+model, and wins where they differ. If the repo has local portfolio notes
+(e.g. `skills/portfolio/SKILL.md`, linked from its AGENTS.md), read them too:
+they add to or override this skill for that repo.
 
 The rules most often got wrong:
 
-- The folder is the type; there is no `type` field.
+- The folder is the type; there is no `type` field (unless the local model requires one).
 - Projects are `projects/YYNN-<kebab-title>.md`, numbered per repo.
 - Tasks are Beads issues labelled `project:<slug>`, never a `## Tasks` list.
 - Omit empty fields.
 
-**Lookup:** use `portfolio/index.js` if present (regenerate with
-`node scripts/build-index.js` if stale) instead of reading every file.
+**Lookup:** use `portfolio/index.js` if present (regenerate it with the repo's
+build script if stale) instead of reading every file. Search by title, slug,
+aliases and purpose.
 **Empty repo:** follow "Setting up a new portfolio repo" in the data model.
 
 ---
@@ -99,6 +102,22 @@ open actions per project; full backlogs live in the tracker.
    `tracker` / `github` / `url` and ask for the next action — do not fetch or
    invent backlog detail.
 
+Read the record and its actual tracker entries before changing either. Keep
+source links, decisions, ownership and existing task links; if a task already
+exists, update or link it rather than creating another.
+
+---
+
+## Pause or close
+
+- **Pause:** set the status and add a dated `status_notes` line with the
+  reason; `tickler` if a return date is agreed.
+- **Close:** first check every `done_when` item with the
+  `closing-with-evidence` skill; any item without evidence blocks closing. Then
+  close per the data model. A finished task doesn't finish its project, and a
+  finished project doesn't finish its initiative. Keep the record and its
+  history.
+
 ---
 
 ## Mode: garden
@@ -118,7 +137,9 @@ frontmatter silently.
    - **Stale** — `status: in-progress` but no commit to the file in 6 months
      (`git log -1 --format=%cs <file>`).
    - **Closed but incomplete** — `done` without `completed`, `superseded`
-     without `superseded_by`. (Closed items may stay in `projects/` or `projects/archive/`.)
+     without `superseded_by`, or `done` with `done_when` items not `done`,
+     `wontfix` or `moved`. (Closed items may stay in `projects/` or `projects/archive/`.)
+   - **Duplicates** — two records that look like the same effort.
    - **No next action** — `next` / `in-progress` project with no open
      `project:<slug>` Bead; or a leftover `## Tasks` list to move to Beads.
 2. **Report** in the [reply shape](../../docs/reply-shape.md): a summary with counts per category, then **You:**
@@ -126,13 +147,24 @@ frontmatter silently.
    after that, or in a linked file.
 3. **Fix interactively** — offer per group (or per file). Apply only what the
    user approves. For orphans, propose a likely `parent` from context but confirm.
+   Ask about what evidence can't settle (conflicting owners, whether two
+   efforts are the same). Never promote an old source claim into current
+   metadata, or delete an old record because a newer view exists.
 4. **Stop** when the user is done — do not force-fix everything in one pass.
+
+---
+
+## Verify (all modes)
+
+Parse changed frontmatter and check required fields, status words, parent
+links and local links; read back changed Beads. Commit the change, then report
+what changed, what you checked and what is still uncertain.
 
 ---
 
 ## Common mistakes (all modes)
 
-- Skipping the repo's local `docs/data-model.md`.
+- Skipping the repo's local `docs/data-model.md` or local portfolio notes.
 - Asking broad open questions before offering context-based suggestions.
 - Asking more than one question at a time.
 - Long reports, or asks buried at the bottom; follow the [reply shape](../../docs/reply-shape.md).
