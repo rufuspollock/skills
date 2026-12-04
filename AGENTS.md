@@ -4,7 +4,7 @@ Follow the project documentation and preserve existing content when making chang
 
 ## Beads
 
-This repository uses Beads with an embedded Dolt database. In each clone, configure Git hooks with `git config core.hooksPath .beads/hooks`. At session start, run `git pull`, `bd dolt pull`, and `bd status`. Git hooks also pull Beads after merges and branch checkouts. At session end, commit work and run `git push`; the repo-local pre-push hook also pushes Beads Dolt data. If that hook reports a sync failure, run `bd dolt push` manually. JSONL export is for interchange and viewers; Dolt remotes provide cross-machine sync.
+This repository uses Beads with an embedded Dolt database. In each clone, configure Git hooks with `git config core.hooksPath .beads/hooks`. At session start, run `git pull`, `bd dolt pull`, and `bd status`. Git hooks also pull Beads after merges and branch checkouts. At session end, commit work and run `git push`; the repo-local pre-push hook also pushes Beads Dolt data. If that hook reports a sync failure, run `bd dolt push` manually. Claude cloud sessions are read-only for Beads: they can `bd dolt pull` (the remote is HTTPS) but the cloud git proxy refuses pushes to `refs/dolt/data`, so do not create, update or close beads there; list proposed bead changes in the session's report or PR for a local session to apply. JSONL export is for interchange and viewers; Dolt remotes provide cross-machine sync.
 
 ## Changelog
 

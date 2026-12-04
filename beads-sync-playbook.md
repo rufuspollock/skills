@@ -22,18 +22,21 @@ bd dolt remote list
 bd context
 ```
 
-`bd init` normally detects the GitHub `origin` and configures the Dolt remote. Verify it explicitly. The expected remote format is usually:
+`bd init` normally detects the GitHub `origin` and configures the Dolt remote, often as `git+ssh://`. Use the HTTPS form instead, so clones without SSH keys (Claude cloud sessions) can still pull. Dolt hands the transfer to system `git`, so the usual credential helper (`gh auth git-credential`, keychain) handles login:
 
 ```text
-git+ssh://git@github.com/OWNER/REPOSITORY.git
+git+https://github.com/OWNER/REPOSITORY.git
 ```
 
-If it was not detected or is wrong:
+Set it explicitly:
 
 ```bash
-bd config set sync.remote git+ssh://git@github.com/OWNER/REPOSITORY.git
-bd dolt remote add origin git+ssh://git@github.com/OWNER/REPOSITORY.git
+bd config set sync.remote git+https://github.com/OWNER/REPOSITORY.git
+bd dolt remote remove origin   # if one exists with the SSH form
+bd dolt remote add origin git+https://github.com/OWNER/REPOSITORY.git
 ```
+
+Each existing clone keeps its old remote in its local Dolt data; run the `remove`/`add` pair once in each.
 
 Do not use `--stealth` for a repository where the Beads database should be shared with your other machines. Do not use JSONL import/export for sync or backup.
 
@@ -55,7 +58,9 @@ So append this to `.beads/hooks/pre-push`, **after** the `# --- END BEADS INTEGR
 # --- Dolt sync on git push (local addition, outside the managed block) ---
 # bd's managed pre-push hook does not push the Beads Dolt data, so push it here. Never blocks git push; the env guard prevents
 # recursion if bd's git-backed remote triggers this hook itself.
-if command -v bd >/dev/null 2>&1 && [ -z "$BD_DOLT_PUSH_IN_HOOK" ]; then
+# Skipped in Claude cloud sessions (CLAUDE_CODE_REMOTE=true): the cloud git
+# proxy refuses pushes to refs/dolt/data, so Beads is read-only there.
+if command -v bd >/dev/null 2>&1 && [ -z "$BD_DOLT_PUSH_IN_HOOK" ] && [ "$CLAUDE_CODE_REMOTE" != "true" ]; then
   export BD_DOLT_PUSH_IN_HOOK=1
   if ! bd dolt push >&2; then
     echo >&2 "beads: 'bd dolt push' failed; git push continues. Run 'bd dolt push' by hand."
@@ -68,6 +73,16 @@ The push runs in the foreground (a few seconds), so its result shows up in the `
 Pulls are not automated yet. Also verify whether `post-merge` / `post-checkout` actually run `bd dolt pull`; if not, add the same kind of guarded wrapper (`bd dolt pull` that never fails the git operation; for `post-checkout`, only when `$3 = 1`). Until then, run `bd dolt pull` after `git pull`.
 
 Also add a line to the repo's `AGENTS.md`/`CLAUDE.md` (and the push step in any repo skill) saying that `git push` also pushes Beads through the hook, and that `bd dolt push` is the manual fallback.
+
+## Claude cloud sessions: read-only
+
+Tested 2026-12-04: in a Claude cloud session `bd bootstrap` and `bd dolt pull` over `git+https` work, but `bd dolt push` gets HTTP 403. The cloud git proxy only lets a session push its own `claude/*` branch, so `refs/dolt/data` is refused (auth itself is fine). So in cloud sessions:
+
+- Install Dolt if missing (official `install.sh`; Beads needs 2.6.0+), then `bd bootstrap --yes` and `bd dolt pull` to read issues.
+- Do not create, update or close beads there; changes would stay in the container. List proposed bead changes in the session's report or PR, and apply them from a local machine.
+- The pre-push hook skips `bd dolt push` when `CLAUDE_CODE_REMOTE=true`, so cloud `git push` stays quiet.
+
+If cloud agents ever need to write Beads, the fallback is a DoltHub remote with its own token.
 
 ## Normal workflow on either machine
 
@@ -173,7 +188,7 @@ diff <(sort /tmp/local.jsonl) <(sort /tmp/remote.jsonl)
 If the diff is empty, the issue content already matches the remote — only the Dolt binary history diverged, not the data. In that case it's safe to discard the local Dolt db and re-clone:
 
 ```bash
-bd dolt remote add origin git+ssh://git@github.com/OWNER/REPOSITORY.git   # if not already added
+bd dolt remote add origin git+https://github.com/OWNER/REPOSITORY.git   # if not already added
 rm -rf .beads/embeddeddolt      # or .beads/dolt/, depending on bd version's embedded-mode layout
 bd bootstrap
 bd status                       # confirm issue count matches expectations
@@ -202,7 +217,7 @@ Requirements:
 - Initialize embedded Dolt Beads with a stable short issue prefix based on the repository name and `--role maintainer`.
 - Do not use stealth mode: `.beads` must be committed and shared.
 - Preserve any existing AGENTS.md by passing `--skip-agents` to `bd init`.
-- Configure the Beads Dolt sync remote to the repository’s GitHub `origin` using its SSH URL.
+- Configure the Beads Dolt sync remote to the repository’s GitHub `origin` using `git+https://github.com/OWNER/REPOSITORY.git` (not SSH), so cloud sessions can pull.
 - Set `export.auto false` and gitignore `.beads/issues.jsonl`: no JSONL export. Dolt is the source of truth; `bd backup` is the safety net.
 - Keep machine-local Dolt databases, sockets, locks, sync state, and logs ignored.
 - Ensure Git uses the repo-local `.beads/hooks` via `core.hooksPath`.
