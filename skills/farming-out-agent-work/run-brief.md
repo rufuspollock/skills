@@ -37,13 +37,14 @@ Order: 1 and 2 now; 3 when one finishes.
 
 Adapt to the user's conventions, and write them once at the top of the file.
 
-- Own worktree and branch from the stated base.
-- No publishing, posting, sending, production deploys, spending or deleting; no new services or accounts. No PR and no push unless that repo's AGENTS.md allows it; otherwise leave the branch local and say so.
+- Own worktree and branch, cut from `origin/<base>` after a fetch; do not pull the main checkout.
+- No publishing, posting, sending, production deploys, spending or deleting; no new services or accounts. Push your own branch (never `main`) or open a PR only if that repo's AGENTS.md allows it and a push does not publish; otherwise leave the branch local and say so.
 - Do not change task state (claim, close) in shared trackers; note in `REVIEW.md` which tasks the work covers.
 - Taste calls: build the simplest sensible version, list alternatives in `REVIEW.md`, do not stop to ask.
 - First step: re-check the stated state. If the work is done or has changed, stop and write a note.
 - If blocked about 20 minutes on one thing, or the Done when is out of reach, write up where it stands and stop.
-- End with `REVIEW.md`: what to try, how to run it, evidence pasted in (test output, screenshots), defaults taken, open questions.
+- If another session is editing the same files, stop and write a note.
+- End with `REVIEW.md` at the worktree root, not inside a published content folder: what to try, how to run it, evidence pasted in (test output, screenshots), defaults taken, open questions.
 
 ## Brief
 
@@ -52,7 +53,7 @@ Only what is particular to the run. A fresh agent with the brief, the rules and 
 ```md
 ### 2. Reports site: v2 to launch-ready
 
-Repo: ~/src/acme/reports · Base: main · Branch: launch-ready · Port: 3002 · R1
+Repo: ~/src/acme/reports · Base: origin/main · Branch: launch-ready · Port: 3002 · R1
 **Goal:** the first report live end to end on a local preview, so launch only needs a go.
 **Source:** project `done_when` ("first report published with paragraph links"); `docs/NOW.md`.
 **State checked:** last commit 24 Nov (PDF pipeline); `/about` missing; report Markdown not yet rendered.
