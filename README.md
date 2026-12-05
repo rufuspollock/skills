@@ -33,6 +33,7 @@ Or clone the repo and symlink `skills/<name>` into `~/.claude/skills/` and `~/.a
 | [images-for-posts](skills/images-for-posts/SKILL.md) | Find and prepare an image for a post (Wikimedia Commons or fair use), caption it with what it shows, and put photo credits at the end of the article. *Draft.* |
 | [research-note](skills/research-note/SKILL.md) | Write a note about a person or field: pick the depth first (quick stub by default), or go deeper with a question tree, tiered evidence, a fact-check subagent and a credited portrait. *Draft.* |
 | [tool-evaluation](skills/tool-evaluation/SKILL.md) | Choose a tool or find alternatives to one: job stories, 3–5 weighted criteria, a scored shortlist with the current tool as baseline, one pick plus a backup, and a trial plan. From [Tool Evaluation](https://tao.rufuspollock.com/Tool+Evaluation). *Draft.* |
+| [voiceover-script](skills/voiceover-script/SKILL.md) | Write a script to be spoken aloud for an explainer, animation, video or talk: start from the speaker talking, ordinary examples, positive framing, no hedging, sentences joined for text-to-speech, captions with pictures not repeated text, approve the text before audio. Includes a worked before/after example. *Draft.* |
 
 ## Recipes
 
