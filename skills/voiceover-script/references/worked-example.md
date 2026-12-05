@@ -20,7 +20,7 @@ This was the third agent draft, already rewritten once to be "more narrative".
 >
 > That is Reason Commons. It works with the AI you already use. Have better discussions. Make better plans.
 
-the speaker: "It's just weak, the script." "I don't think you want to make it about you. People reading this may or may not have talked about a big question. And why does it have to be a big question?"
+The speaker: "It's just weak, the script." "I don't think you want to make it about you. People reading this may or may not have talked about a big question. And why does it have to be a big question?"
 
 ## 2. What the speaker dictated
 
@@ -30,7 +30,7 @@ Unedited speech-to-text, about two minutes of talking.
 
 ## 3. The final script
 
-the speaker's draft, tightened to about 300 words, with his second round of edits (positive framing, "first developed", "systems thinking", "work it through together"). 
+The speaker's draft, tightened to about 300 words, with a second round of edits (positive framing, "first developed", "systems thinking", "work it through together").
 
 > Look at almost any discussion, online or off. What to do about AI. How to get more sales next quarter. There is often a lot of heat, and not much light. AI will be amazing. AI could be a disaster. We should spend more on marketing. No, we should fix the product. We trade the headlines back and forth, round and round, and rarely get to the thing we could clarify to move forward.
 >
@@ -48,7 +48,7 @@ the speaker's draft, tightened to about 300 words, with his second round of edit
 
 ## What made the dictated draft better
 
-| | Agent's draft | the speaker's draft |
+| | Agent's draft | Speaker's draft |
 |---|---|---|
 | Opening | Asks the viewer to remember their own conversation about "a big question". | Points at something anyone has seen: discussions with "a lot of heat, not much light". |
 | Examples | One abstract question. | Two everyday ones, AI and next quarter's sales, with the lines people actually trade. |
