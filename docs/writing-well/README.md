@@ -24,3 +24,16 @@ Versions are in git: reasoncommons/reasoncommons `website/blog/proliferating-pla
 - Give the critic both versions, and ask it what to cut as well as what to add. Set a length budget per section.
 - Add new material in its smallest form, where the user said to put it. "Footnote" means footnote.
 - Treat "stronger" as "tighter" first.
+
+### 2026-12-06: Rufus's edits to a Substack cross-post (Wars of Religion essay)
+
+**What happened.** An agent prepared the Substack version of [What the French Wars of Religion tell us about today's culture war](https://rufuspollock.com/wars-of-religion-culture-war) (life-itself/content, piece 2625). Before scheduling it, Rufus made small cuts in the Substack editor:
+
+1. **"what I call the metacrisis" became "the metacrisis".** "What I call / what I term" sounds arrogant (the idea isn't only his) and is less clear. Name a shared concept plainly and link it.
+2. **Image captions lost their licence and source links.** He kept the picture's details (painter, date, museum) and cut "Public domain, via Wikimedia Commons". Now in the `images-for-posts` skill.
+3. **Dropped the "a video version is coming soon" teaser** from the end note. Don't promise future outputs in a post.
+4. **Split a long opening paragraph** at the turn in the action (the bell rings / the killing starts).
+5. **Cropped the beige page margin off a scanned print** so the image is the picture, not the page.
+
+**What to do instead.** Before showing a draft: cut "what I call", keep captions to what the image shows, no teasers for unmade work, break long scene-setting paragraphs at the turn, crop scans to the image.
+

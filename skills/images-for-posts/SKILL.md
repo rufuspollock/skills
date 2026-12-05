@@ -23,11 +23,12 @@ metadata:
 
 ## Captions and credits
 
-- **The caption says what the image shows**, in one short italic line under it. No credit in the caption.
+- **The caption says what the image shows**, in one short italic line under it: subject, place, date, and the artist or photographer when the picture's own story matters (e.g. *Painting: François Dubois (c. 1572–84), Musée cantonal des Beaux-Arts, Lausanne.*). No licence, no "via Wikimedia Commons" link in the caption.
 - **Credits, if needed, go at the end of the article**, as one italic line before the closing rule, e.g.:
 
   `*Photos via Wikimedia Commons: Eric Koch / Anefo (CC0); COI (public domain); UK Government (OGL); Prime Minister's Office (OGL); Chris McAndrew (CC BY 3.0).*`
 
-- Credit when the licence asks for it (CC BY, CC BY-SA, OGL). Public domain and fair use need none, but a short source line does no harm.
+- Credit only when the licence asks for it (CC BY, CC BY-SA, OGL). Public domain, CC0 and fair use need no credit at all: leave it out. Rufus cut these from a Substack cross-post on 2026-12-06: the picture's details matter, its licence doesn't.
+- When cross-posting (Substack, Medium), strip any licence credits that crept into captions.
 
 Common mistake: a caption that runs to three lines because the licence credits are in it.
