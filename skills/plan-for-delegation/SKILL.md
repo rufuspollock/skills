@@ -40,7 +40,7 @@ It is an **audit**, not a derivation: read what `bd` already claims, spot-check 
 - The team section from Step 0 (if any): commitments the user already has this week. Treat them as fixed load when ranking, not as candidates to reconcile.
 
 **Step 2 — candidate pool.** Personal projects only: `status: next|in-progress|backlog|someday` from
-this repo's `portfolio/index.js`. Team projects in the whole-portfolio table (even those owned by the user) are context, not candidates: ranking them belongs to the team's own planning, excluding `paused` items whose `tickler` is in the future
+this repo's `portfolio/index.js`. Team projects in the whole-portfolio table (even those owned by the user) are context, not candidates: ranking them belongs to the team's own planning. Exclude `paused` items whose `tickler` is in the future
 (deliberately deferred — see the [data model](../portfolio/data-model.md)). Wider than just
 `next|in-progress` on purpose — genuinely important work often isn't
 labeled `next` yet.
