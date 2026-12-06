@@ -39,12 +39,12 @@ Adapt to the user's conventions, and write them once at the top of the file.
 
 - Own worktree and branch, cut from `origin/<base>` after a fetch; do not pull the main checkout.
 - No publishing, posting, sending, production deploys, spending or deleting; no new services or accounts. Push your own branch (never `main`) or open a PR only if that repo's AGENTS.md allows it and a push does not publish; otherwise leave the branch local and say so.
-- Do not change task state (claim, close) in shared trackers; note in `REVIEW.md` which tasks the work covers.
-- Taste calls: build the simplest sensible version, list alternatives in `REVIEW.md`, do not stop to ask.
+- No review file: log follow-ups as new tasks in the repo's tracker (in Beads, `discovered-from` the run's bead) and put the run's notes on the run's task (`bd update <id> --append-notes`); do not claim or close tasks. With no tracker, notes go in the PR description, or the final message if there is no PR.
+- Taste calls: build the simplest sensible version, list alternatives in the notes, do not stop to ask.
 - First step: re-check the stated state. If the work is done or has changed, stop and write a note.
 - If blocked about 20 minutes on one thing, or the Done when is out of reach, write up where it stands and stop.
 - If another session is editing the same files, stop and write a note.
-- End with `REVIEW.md` at the worktree root, not inside a published content folder: what to try, how to run it, evidence pasted in (test output, screenshots), defaults taken, open questions.
+- End with the notes: what to try, how to run it, evidence (test output pasted in; screenshots committed on the branch under `review/`, not inside a published content folder, and linked), defaults taken, open questions.
 
 ## Brief
 
