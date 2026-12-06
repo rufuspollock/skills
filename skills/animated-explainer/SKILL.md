@@ -41,7 +41,7 @@ A short animation with a voiceover, built so the pictures follow the audio. The 
 
 ## Publishing
 
-16. Make a self-contained player (HTML, mp3 and images in one folder). Embed it in a site page with an iframe, give it an easy URL and a share image (`og:image` from a screenshot), and offer "open full screen" for phones. Preview before live.
+16. Make a self-contained player (HTML, mp3 and images in one folder). Embed it in a site page with an iframe, give it an easy URL and a share image (`og:image` from a screenshot), and offer "open full screen" for phones. For review, show the person the self-contained player as a shareable link they can open on a phone (in Claude, an artifact), not a deploy to a staging site; go live only after their OK.
 17. Keep the take's alignment JSON and both scripts (voice and timing) beside the animation so anyone can re-record.
 
 ## Scripts
