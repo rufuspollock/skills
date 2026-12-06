@@ -22,7 +22,7 @@ A short animation with a voiceover, built so the pictures follow the audio. The 
 3. **One continuous take**: a single text-to-speech request for the whole script. Why: stitched short clips make the voice change every few seconds.
 4. **Ask for character timestamps with the audio** (ElevenLabs `/v1/text-to-speech/{voice}/with-timestamps`) and derive all timing from them. Why: no hand timing, and a re-take re-times itself.
 5. **Model matters more than settings.** With the same professional voice clone, `eleven_multilingual_v2` gave 49 pauses over 0.3s in 111s and sounded artificial; `eleven_v4` gave 29, all at sentence ends, and was accepted. Try the newer model first.
-6. **You can't hear, so measure**: `ffmpeg -i take.mp3 -af silencedetect=noise=-35dB:d=0.3 -f null -`. Then send the person two or three candidate takes to choose from.
+6. **You can't hear, so measure**: `ffmpeg -i take.mp3 -af silencedetect=noise=-35dB:d=0.3 -f null -`. Then send the person two or three candidate takes to choose from. Higher stability gives a calmer, less emphatic delivery: for Rufus, stability 0.9 and speed 0.93 on eleven_v4 is the default.
 7. **Pauses follow punctuation.** A full stop makes a pause. Join short sentences with commas inside a passage; use paragraph breaks only between moments.
 8. **Secrets.** The API key is read from the environment and must never be printed. In Rufus's setup: `dotenvx run --quiet --strict -f ~/src/rufuspollock/secrets/.env -- <cmd>` (see the `secrets` skill).
 
