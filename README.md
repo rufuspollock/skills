@@ -16,6 +16,7 @@ Or clone the repo and symlink `skills/<name>` into `~/.claude/skills/` and `~/.a
 
 | Skill | What it does |
 |---|---|
+| [animated-explainer](skills/animated-explainer/SKILL.md) | Make a short animated explainer with a voiceover: script approved first, one continuous voice take with timestamps, pictures and captions timed to anchor phrases in the audio, measure pauses, check by playing in real time, publish as an embeddable player. Includes worked scripts. *Draft.* |
 | [changelog](skills/changelog/SKILL.md) | Write a changelog entry at the end of a session that shipped something reader-facing. Fetches the current convention from [life-itself/changelog](https://github.com/life-itself/changelog). |
 | [changelog-rollup](skills/changelog-rollup/SKILL.md) | Roll the week's project changelog entries into one draft and handle anything flagged for promotion. *Repo-bound (planning repo).* |
 | [close-out](skills/close-out/SKILL.md) | Close out a finished session: sweep for loose ends (asking only where unclear), bring Beads, docs and changelog up to date, verify, push, and report a short "closed out" TL;DR. *Draft.* |
