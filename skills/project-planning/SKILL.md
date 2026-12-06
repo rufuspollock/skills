@@ -1,53 +1,68 @@
 ---
 name: project-planning
-description: Choosing the right planning method for a new piece of work and keeping the planning on track across sessions. Use FIRST, before brainstorming or any design skill, when someone starts or describes a new project or mini-project (a product, site, explainer, event, campaign, significant area of work, infrastructure, team process), even if they call it quick or only ask for "options", "ideas" or "how to do it"; says "let's plan this", "plan this properly", "how should we plan this?", "which planning process?"; or comes back with "resume planning" or a file carrying a `Planning:` line. Not for routine features or bug fixes, for planning a week or day (planning), or for ranking work across projects (plan-for-delegation).
+description: Planning a new project by writing its brief - situation, complication and question (SCQ), done-when and a first question tree - then keeping the planning on track across sessions. Use FIRST, before brainstorming or any design skill, when someone says "do my project planning", "let's plan this", "I'm setting up a project" or "plan this properly"; when someone starts or describes a new project or mini-project (a product, site, explainer, event, campaign, significant area of work, infrastructure, team process), even if they call it quick or only ask for "options", "ideas" or "how to do it"; asks "which planning process?"; or comes back with "resume planning" or a file carrying a `Planning:` line. Not for routine features or bug fixes, for planning a week or day (planning), or for ranking work across projects (plan-for-delegation).
 license: MIT
 metadata:
   author: rgrp
   status: draft
-  origin: Rufus Pollock's planning practice; the SCQ interview that used to live here is now the scq skill
+  origin: Rufus Pollock's planning practice; the SCQ method is in the scq skill
 ---
 
-# Project planning: pick the method, keep the thread
+# Project planning: SCQ first, written up as a brief
 
-Pick the lightest method that fits, start it, and record in the plan file where the planning has got to. The methods do the planning; this skill routes, resumes and closes.
+Planning a project starts with the SCQ. Go straight into it: no menu of methods, no choosing step. The result is a brief the owner signs off. Then pick what comes next, and record in the file where the planning has got to.
 
 ## 1. Orient (silent)
 
-Find the plan file: the file that already has this work's `Planning:` line (search for it); else its project file; else `docs/plans/YYYY-MM-DD-<topic>.md`. In a repo with a `projects/` portfolio and no file for this work, create one the way the `portfolio` skill does (or copy how the existing files do it). If it has a `Planning:` line, go to step 4.
+Find the plan file: the file that already has this work's `Planning:` line (search for it); else its project file; else `docs/plans/YYYY-MM-DD-<topic>.md`. In a repo with a `projects/` portfolio and no file for this work, the brief will be a new project file, named and fronted the way the `portfolio` skill does it (or the way the existing files do). If the file has a `Planning:` line, go to step 4.
 
-## 2. Pick one route
+## 2. Write the brief
 
-| Signs | Route |
+Follow the `scq` skill, and add done-when and a first question tree. Draft all of it in the first reply from what the owner said, then one sign-off for the whole brief: "Is this the question, and is this what done looks like? Anything to change?". Write the file on their yes, or before it if they asked for project planning (marked `Status: draft`).
+
+The brief, in this order:
+
+1. **Done when:** 2–4 results someone else could check, taken from the question and its criteria, marked `(guess)` where the owner didn't say. Results, not a chosen solution. They go in the `done_when` frontmatter field of a project file; elsewhere, in a `Done when:` list under the title.
+2. **`Planning:` line.**
+3. **SCQ:** situation, complication, question and criteria, as `scq` lays them out.
+4. **Question tree:** 3–5 branches, drafted with `scq`'s [question-tree.md](../scq/question-tree.md), in place of its Open questions. One level is enough to start.
+5. **Ideas offered (parked).**
+
+Tasks are not part of the brief; they come in step 5.
+
+**Exceptions to SCQ first:**
+
+- Routine work (a feature, a fix, a chore): no planning. Say so in a line and do it.
+- The owner asks for a GTD, natural or quick plan: `natural-planning`.
+- Nothing is in the way; it is just things to do: say you can't find a complication and offer `natural-planning` in one line. Don't invent a problem, and don't switch without a yes.
+- The owner asks which process to use: name SCQ as the default and the others in a line each, then wait.
+
+**Triggered without being asked** (the owner described new work and asked for something else, such as options): reply with the SCQ's three sentences, the done-when and the gaps, drafted from what they already said; no tree. Stop at the question: what they asked for comes after their yes, with no options or sketches before it, and "skip" goes straight there. Write no file until the yes.
+
+## 3. After sign-off: what next
+
+Recommend one in a line and start it on the owner's yes.
+
+| The question | Next |
 |---|---|
-| Routine: a feature, a fix, a chore | No planning: say so in a line and do the work |
-| The outcome is clear and the work is mostly known steps | `natural-planning` |
-| Unclear or disputed what the problem is; several people must agree; the owner keeps reaching for solutions | `scq` (it names its own next step) |
-| Something to find out or choose before any plan | `scq`, then a question tree |
-| A goal that matters and is stuck: tried before, keeps slipping, people pulling different ways | `scq`, then the Logical Thinking Process (LTP) |
-| The problem is clear and the work is headed for AI agents | `plan-for-delegation` (spec) |
+| What to do is settled; it needs carrying out | `natural-planning`, starting from the brief |
+| Something to find out or choose first | Answer the tree's open branches, splitting them further where needed |
+| A goal that matters and is stuck: tried before, keeps slipping, people pulling different ways | The Logical Thinking Process (LTP) |
+| The work is headed for AI agents | `plan-for-delegation` (spec) |
 
-Between two routes, take the lighter: each method says when to go up. Open the reply with the route in one line, with the reason and the alternative, then start in the same reply. No menu and no waiting for a choice, unless the owner asks what the options are.
-
-> Route: SCQ, then natural planning. You know roughly what you want, but two aims are competing. Say "LTP" if this is bigger than it looks.
-
-**Triggered without being asked** (the owner described new work and asked for something else, such as options): use `scq` or `natural-planning` only, drafted from what they already said, in the same reply. With `scq`, stop at the question: what they asked for comes after their yes, with no options or sketches before it, and "skip" goes straight there. With `natural-planning`, show the whole plan and stop before filing. Write no file until the yes. Never start a question tree or LTP unasked; recommend it in one line.
-
-## 3. Run it
-
-- **In this thread:** `scq`, `natural-planning`, the question tree. The owner's yes to one stage starts the next one you announced. Follow the skill itself; if it isn't installed, read `https://raw.githubusercontent.com/rufuspollock/skills/main/skills/<name>/SKILL.md`.
-- **In a new thread:** LTP, always; it is long and needs room. It uses the [Reason Commons skills](https://github.com/reasoncommons/reasoncommons/tree/main/skills). Give the owner this to paste; open the session yourself only if asked.
+- **LTP always runs in a new thread;** it is long and needs room. It uses the [Reason Commons skills](https://github.com/reasoncommons/reasoncommons/tree/main/skills). Give the owner this to paste; open the session yourself only if asked.
 
   ```text
   Read and follow the ltp-v2 skill (installed, or at https://github.com/reasoncommons/reasoncommons/tree/main/skills/ltp-v2) on <path>. Start from the signed-off SCQ there; don't re-ask it. When the actions are agreed, put a link to the result on the Planning: line of <path> and tell me to resume planning.
   ```
 
-- **After every stage** add to the `Planning:` line above the planning sections of the plan file. It is the only state: `Planning: scq (signed off 2026-12-06) > question tree (done 2026-12-08) > LTP (next, new thread)`.
+- The rest run in this thread. If a skill isn't installed, read `https://raw.githubusercontent.com/rufuspollock/skills/main/skills/<name>/SKILL.md`.
+- **After every stage** add to the `Planning:` line. It is the only state: `Planning: brief (signed off 2026-12-06) > LTP (next, new thread)`.
 
 ## 4. Resume
 
-Read the `Planning:` line and what it links. Say in one line where things stand, then do the next stage. If a stage ran elsewhere, check its result first: does it answer the SCQ's question and meet its criteria? If not, say where it falls short.
+Read the `Planning:` line and what it links. Say in one line where things stand, then do the next stage. If a stage ran elsewhere, check its result first: does it answer the SCQ's question, meet its criteria and reach the done-when? If not, say where it falls short.
 
 ## 5. Close: next actions
 
-Planning is done when the work has its first next actions (at most five) in the task tracker, each traced to the plan. `natural-planning` files its own. After a question tree, each open branch that needs work becomes one action ("Find out…"); after LTP, take its first actions. Show them and wait for the owner's OK before writing anything. Then file them: where the repo uses Beads (a `.beads/` folder), as issues with that repo's labels, never a Markdown list; otherwise as a `### Next actions` list in the plan file. Add `> done <date>` to the end of the `Planning:` line; keep the earlier stages.
+Planning is done when the work has its first next actions (at most five) in the task tracker, each traced to the plan. `natural-planning` files its own. From a question tree, each open branch that needs work becomes one action ("Find out…"); after LTP, take its first actions. Show them and wait for the owner's OK before writing anything. Then file them: where the repo uses Beads (a `.beads/` folder), as issues with that repo's labels, never a Markdown list; otherwise as a `### Next actions` list in the plan file. Add `> done <date>` to the end of the `Planning:` line; keep the earlier stages.

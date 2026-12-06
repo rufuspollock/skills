@@ -38,7 +38,7 @@ Do steps 1–4 in the first reply, three sentences included. Gaps become asks, n
 
    If a test fails, the bullets or the question are wrong, not the wording: go back. These three sentences are the SCQ: they get signed off, and they open whatever follows (the task, the brief, the next method).
 5. **Write the file and sign off.** Show the three sentences and the criteria in chat and ask: "Is this the question? Anything to change?" Record the yes (date, who).
-6. **Say what comes next** in one line, from the kind of question. Then stop, unless asked to go on or `project-planning` already announced that stage: then their yes starts it (never LTP in this thread).
+6. **Say what comes next** in one line, from the kind of question. Then stop, unless asked to go on. (Running inside `project-planning`? It adds done-when and a first tree to the same sign-off, and its step 3 replaces this one.)
 
 | The question | Next |
 |---|---|

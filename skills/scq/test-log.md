@@ -71,3 +71,7 @@ Setup: prompts from [tests/prompts.md](tests/prompts.md) run in fresh headless C
 A separate critic then found that the worked examples broke the skills' own rules, that three filename patterns could split the state across files, and that decided solutions had no home. All fixed.
 
 Not tested: triggering in Codex; a live run; LTP from the new paste prompt.
+
+### Same day: SCQ first again, and the brief
+
+Rufus: "do my project planning" should go straight into the SCQ and produce the brief he expects, with a done-when; natural planning is the backup. The chooser table had replaced that default, the question tree had become optional, and done-when was never in the skill (agents got it from the portfolio data model). Now `project-planning` always starts with the SCQ and the brief carries done-when, SCQ, first question tree and parked ideas. One fresh run each, all pass: open afternoon (P5, full brief in the first reply), P5 with no detail (one open question), explainer (P1, stops at the question), "Quick GTD plan" (goes to `natural-planning`).

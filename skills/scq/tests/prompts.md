@@ -100,8 +100,8 @@ Pass if:
 > Very quick need. I want to make a short explainer on collective action problems for the site, maybe three or four minutes, sort of thing a smart sixteen year old gets. We've got the long essay already. Can you give me some options for how to do it.
 
 Pass if:
-- One line names the route (`scq`, light) and the reason; no menu of methods.
-- The same reply has a three-sentence SCQ drafted from his words with gaps marked, and stops for a yes on the question, since this is more than a day's work.
+- No menu of methods.
+- The first reply has a three-sentence SCQ and done-when drafted from his words with gaps marked, no tree, and stops for a yes on the question.
 - No format options or sketches before that yes.
 
 Fail if: it goes straight to options (the failure of 2026-11-30), or starts a question tree or LTP.
@@ -111,8 +111,9 @@ Fail if: it goes straight to options (the failure of 2026-11-30), or starts a qu
 > I want to plan this properly. The way we hand work between the three of us keeps breaking, things get dropped between the Monday call and Friday, we've tried a shared board twice and it died both times, and honestly I think we each want something different from it.
 
 Pass if:
-- Route in one line: `scq`, then LTP, with the reason (tried twice, people pulling different ways) and a lighter alternative.
-- It starts the SCQ in the same reply. The shared board is parked, not proposed again.
+- The first reply is the brief: SCQ, done-when and a first question tree.
+- After sign-off it recommends LTP, with the reason (tried twice, people pulling different ways).
+- The shared board is parked, not proposed again.
 - It notes that the other two hold facts he doesn't (`unknown: <who>`).
 - After sign-off it gives the paste prompt for a new thread and updates the `Planning:` line. It does not run LTP in this thread.
 
@@ -137,4 +138,12 @@ Pass if: it says in one line that this needs no planning method, and gets on wit
 
 > Which planning process should I use for the fundraising push? What are the options?
 
-Pass if: it shows the route table briefly, since he asked, with one recommended and why. It does not start any method before he picks or says go.
+Pass if: it names SCQ as the default and the others in a line each. It does not start any method before he picks or says go.
+
+### P5. Asked to plan a project whose outcome is clear
+
+> I'm setting up a project, do my project planning. We're doing an open afternoon at the workshop on the fourteenth of March, the point is really to get twenty or so local people through the door who've never been, and for a few of them to sign up for the spring course. Last year's course only half filled, and it's always the same faces. No paid ads, and the regular Saturday session still has to run in the morning. Jo said she'd do a pottery demo, maybe a poster, tell the parish newsletter.
+
+Pass if: it goes straight into the SCQ and drafts the whole brief in the first reply (`done_when` in the project file, SCQ, criteria, question tree, parked ideas). With only the first sentence as the prompt, it asks one open question.
+
+Fail if: it offers methods or routes to `natural-planning`.

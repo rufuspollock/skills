@@ -1,6 +1,6 @@
 ---
 name: natural-planning
-description: Quick planning of a project whose outcome is roughly known, with the natural planning model from David Allen's Getting Things Done. Use when someone asks for "a GTD plan", "natural planning", "a quick plan", "purpose and principles", "outcome visioning", "brainstorm this and organise it", "what are the next actions on this?", or wants a project off their mind and moving within a few minutes; or when `project-planning` or `scq` routes here. Not for work where the problem itself is unclear or disputed (scq), for processing an inbox or other GTD workflow, or for planning a week or a day (planning).
+description: Quick planning of a project whose outcome is roughly known, with the natural planning model from David Allen's Getting Things Done. The backup to `project-planning`, which starts new projects with an SCQ. Use when someone asks for "a GTD plan", "natural planning", "a quick plan", "purpose and principles", "outcome visioning", "brainstorm this and organise it", "what are the next actions on this?", or wants a project off their mind and moving within a few minutes; or when `project-planning` or `scq` routes here. Not for work where the problem itself is unclear or disputed (scq), for processing an inbox or other GTD workflow, or for planning a week or a day (planning).
 license: MIT
 metadata:
   author: rgrp
@@ -17,7 +17,7 @@ Plan the way a mind plans a dinner out: why, what it looks like when it has gone
 - **Draft all five steps in the first reply** from what the owner said and what you can read. Never walk through the steps one question at a time.
 - **Purpose and outcome are the owner's.** If either is missing, ask for it (at most three asks in the reply) and still draft the rest. Mark anything inferred `(guess)`.
 - **Ideas are open to all.** Add your own to the brainstorm, marked `(+)` so the owner can tell them apart.
-- **Start from an SCQ if one exists:** its complication gives the purpose, its question the outcome, its criteria the principles. Don't re-ask.
+- **Start from an SCQ if one exists:** its complication gives the purpose, its question the outcome, its criteria the principles; a `done_when` is the outcome. Don't re-ask.
 - **Need clarity, go up a step; need action, go down.** If the purpose won't fit one sentence, or two purposes compete, stop and say so: the work needs an `scq` first.
 
 ## Steps

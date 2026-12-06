@@ -148,7 +148,7 @@ bd show <bead-id>
 
 ## Mode: spec
 
-For new work where the problem itself is unclear, use the `project-planning` skill first: it picks a planning method (usually `scq`, which gets the question agreed before any answers). If the work already has a signed-off SCQ, start from it and don't redraft it. Spec mode below drafts for the user to react to and suits work already close to delegation.
+For new work where the problem itself is unclear, use the `project-planning` skill first: it writes a brief, starting with an `scq`, so the question is agreed before any answers. If the work already has a signed-off SCQ, start from it and don't redraft it. Spec mode below drafts for the user to react to and suits work already close to delegation.
 
 ## Overview
 
