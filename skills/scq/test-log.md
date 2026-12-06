@@ -1,4 +1,6 @@
-# project-planning test log
+# Planning skills test log (scq, natural-planning, project-planning)
+
+Entries before December 2026 are for the old `project-planning` skill, which held the SCQ interview.
 
 One entry per run. Purpose: learn whether SCQ-first beats going straight into LTP, and where the skill's prompts fall short. Don't claim a verdict from one run.
 
@@ -48,3 +50,24 @@ Not yet tested: a real interview with Rufus; LTP on any of these SCQs; SCQ-first
 ### Rufus's verdict on the RTM run (2026-10-17)
 
 Good enough to move forward ("small edits" at most). Complication good, and with the situation frames a strong question. Two real gaps: "now" is vague; and it doesn't reach the essence of why the launch hasn't happened — a step that needs a human posting, and indecision between just starting to post and a site launch with an announcement. The critique was valid but mostly tidying, not substantive. Changes: root-cause probe ("Why hasn't this happened already?") in step 3; vague time words become dates; rubric C5 (gets to the essence) and a substantive-vs-tidying split, with "rewrite" reserved for substantive problems; `critic.sh` updated to match.
+
+## 2026-12-06 — split into scq, natural-planning and project-planning (chooser)
+
+Setup: prompts from [tests/prompts.md](tests/prompts.md) run in fresh headless Claude Code sessions (Opus, all of Rufus's other skills installed) in small fixture folders. Simulated prompts, so the real test is still a live project.
+
+| Test | Result |
+|---|---|
+| Newsletter SCQ (S1), no skill | Good SCQ, but evaluated the owner's ideas and gave its own answer in the same reply |
+| Newsletter SCQ (S1), with skill, twice | Pass: sorted SCQ first time, ideas parked, at most three asks |
+| Thin input (S2), stalled work (S3) | Pass |
+| Open afternoon (N1), competing purposes (N3), filing to Beads (N4) | Pass; N3 moved to scq by itself |
+| Explainer, "give me some options" (P1), first version | Fail: `superpowers:brainstorming` loaded instead and it went straight to options, as on 2026-11-30 |
+| P1, second version, twice | Skill loaded, but it guessed the complication, judged the work under a day and gave options |
+| P1, final rule, three times | Pass: stops at the question, offers "skip" |
+| Stuck team process (P2) | First version asked instead of drafting; passes after the "one fact and one problem is enough to draft" rule |
+| Resume after LTP (P3) | First version filed actions without an OK and wiped the `Planning:` line; passes after the fix, and catches the action that breaks the SCQ's criteria |
+| Routine feature (P4), choice of method (P5), unrelated request | Pass: chooser stays out of P4 and the unrelated request, gives a table and one recommendation for P5 |
+
+A separate critic then found that the worked examples broke the skills' own rules, that three filename patterns could split the state across files, and that decided solutions had no home. All fixed.
+
+Not tested: triggering in Codex; a live run; LTP from the new paste prompt.

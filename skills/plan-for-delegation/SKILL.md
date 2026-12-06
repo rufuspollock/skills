@@ -148,7 +148,7 @@ bd show <bead-id>
 
 ## Mode: spec
 
-For big or new work (a small product, a significant feature or area, infrastructure, a team process) where the problem itself is unclear, use the `project-planning` skill instead: it interviews the user to build the SCQ, gets sign-off, then hands off to a Logical Thinking Process session. Spec mode below drafts for the user to react to and suits work already close to delegation.
+For new work where the problem itself is unclear, use the `project-planning` skill first: it picks a planning method (usually `scq`, which gets the question agreed before any answers). If the work already has a signed-off SCQ, start from it and don't redraft it. Spec mode below drafts for the user to react to and suits work already close to delegation.
 
 ## Overview
 

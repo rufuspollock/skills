@@ -59,7 +59,7 @@ Checked against current docs on 2026-10-17: Claude Code (code.claude.com/docs: s
 
 1. Description = trigger only: "Use when ..." plus the key case first. Aim for one or two sentences, well under 300 characters. No workflow summary in the description (the body says how).
 2. Keep `SKILL.md` lean (a few hundred lines at most); push detail into sub-files the skill tells the agent to read when needed.
-3. Mark explicit-only skills as such: `disable-model-invocation: true` (Claude) and `allow_implicit_invocation: false` (Codex). `project-planning` is a candidate: its description says "usually invoked explicitly" and is the longest of the three.
+3. Mark explicit-only skills as such: `disable-model-invocation: true` (Claude) and `allow_implicit_invocation: false` (Codex).
 4. Fewer, sharper skills beat many overlapping ones; merge skills with similar triggers.
 5. Install only what the team uses. Not every skill belongs in every user's global install.
 
@@ -75,5 +75,4 @@ No Node: `git clone https://github.com/rufuspollock/skills ~/src/rufuspollock/sk
 ## Open items
 
 - Test option B on a clean account before announcing it.
-- Decide whether `project-planning` becomes explicit-only.
 - Revisit plugins (C) if the team passes roughly five regular users or someone wants enforced install.
