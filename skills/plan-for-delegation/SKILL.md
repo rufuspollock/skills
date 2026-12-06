@@ -111,6 +111,8 @@ When changing dependencies, use `bd dep add <dependent> <blocker>` only for a di
 
 Never write to `bd`, `status`, `due`, or `tickler` without confirming with the user first. A user request to reconcile, correct, or apply the sweep's proposed changes is sufficient confirmation for that batch.
 
+For "what can agents run now?" (a batch of unattended runs with briefs, e.g. to use spare usage), use the `farming-out-agent-work` skill instead of this sweep.
+
 ## Mode: ready
 
 This mode is read-only. It answers what can start now from already reconciled Beads state; it does not scan every portfolio source, change task state, or silently combine Beads databases.
