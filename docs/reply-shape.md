@@ -19,6 +19,8 @@ A chat reply puts any detail first, then ends with one closing block, so the rea
 
 **Copy to paste** (a post, a comment, a title, a URL, a command): put each piece in its own ``` fenced block, never a blockquote, so it copies in one click with no `>` to strip. Keep commentary outside the fences. Put the paste-ready material first, ahead of plans, tables and reasoning.
 
+**Messages for people** (WhatsApp, Discord, Signal, Slack, Google Chat, email): Markdown inside the fence, as simple as possible and no simpler. Open with one short line that says the ask. Then only what the reader needs to act, in as few short lines as it takes. Cut background, reasons they won't need and anything you can tell them later. Bare URLs. Check that each line earns its place before sending.
+
 **Documents** are read top-down, so there the Summary and **You** block go at the top instead.
 
 Go longer than about 150 words only when the reader asked for depth.
