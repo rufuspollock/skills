@@ -53,7 +53,7 @@ Recommend one in a line and start it on the owner's yes.
 - **LTP always runs in a new thread;** it is long and needs room. It uses the [Reason Commons skills](https://github.com/reasoncommons/reasoncommons/tree/main/skills). Give the owner this to paste; open the session yourself only if asked.
 
   ```text
-  Read and follow the ltp-v2 skill (installed, or at https://github.com/reasoncommons/reasoncommons/tree/main/skills/ltp-v2) on <path>. Start from the signed-off SCQ there; don't re-ask it. When the actions are agreed, put a link to the result on the Planning: line of <path> and tell me to resume planning.
+  Read and follow the ltp skill (installed, or at https://github.com/reasoncommons/reasoncommons/tree/main/skills/ltp) on <path>. Start from the signed-off SCQ there; don't re-ask it. When the actions are agreed, put a link to the result on the Planning: line of <path> and tell me to resume planning.
   ```
 
 - The rest run in this thread. If a skill isn't installed, read `https://raw.githubusercontent.com/rufuspollock/skills/main/skills/<name>/SKILL.md`.
