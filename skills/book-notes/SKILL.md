@@ -53,11 +53,11 @@ Note: 👍 so calorific efficiency cannot be the answer. ++state
 1. **Sort every line** into the author's words, the reader's, or unclear. Notes often lose their quote marks: polished prose is probably the author's.
 2. **Keep the reader's phrases and hedges** ("maybe", "a bit", "at least"). Fix typos, expand shorthand, make sentences. Explain or link a term a stranger wouldn't know.
 3. **Don't invent** opinions, experiences or a verdict. If the notes have none, open on the book's claim. You may summarise passages in the notes, attributed to the author.
-4. **Mark guesses** as `**[Confirm: …]**`, saying accurately what the notes do say, including anything you left out. Never publish with one left in.
+4. **Prefer leaving a guess out to asking about it.** Use `**[Confirm: …]**` only when the page can't work without an answer, and say accurately what the notes do say. Never publish with one left in.
 5. **Say whose claim it is.** "Scott argues…" for the author, "I" for the reader. A flat line in the summary or comments reads as the reader's own view.
 6. **Give every section a real title.** Replace placeholders ("XXX", "sss", "...", empty `###`) with a short one stating the passage's claim: "Grain makes states because it is easy to tax", not "Grain and states". Match its certainty ("may be why…"). Keep titles the reader wrote, trimmed if long; if one overstates the passage, correct it and tell them.
 7. **Keep each comment with the passage it was written about.** Moving it to a similar quote changes what it means.
-8. **Choose excerpts** the reader reacted to, or that carry a step of the argument. The quote must show what its heading says. Check every strong reaction in the notes made it across.
+8. **Choose excerpts** the reader reacted to, or that carry a step of the argument. The quote must show what its heading says. Keep every substantive line the reader wrote, including blunt or funny ones; cut quotes, not comments.
 9. **Copy quotes by machine, not by retyping.** Mark cuts with `[...]`, and never cut the author's own qualification ("one likely explanation…").
 10. **Tidy up.** Remove private lines, notes to self, links into a private notebook and dictation errors. Check facts and numbers in the reader's lines against the quoted passage. Fix clear slips and list them; if the notes contradict themselves, add a `[Confirm]`.
 
@@ -99,5 +99,5 @@ Default to a sentence or two per excerpt, well under half the page. Flag to the 
 
 - Read only the headings: do they tell the argument?
 - Trace every opinion to a line in the notes. This is where drafts go wrong most; for a full page, have a subagent check it against the notes.
-- Tell the reader: the stage, `[Confirm]` items, titles you drafted, facts you corrected, strong or sensitive lines left out (including jokes about groups of people), and how much is quoted.
-- Leave the original notes unchanged, and the page unpublished until they say yes.
+- Tell the reader: the stage, `[Confirm]` items, titles you drafted, facts you corrected, any line of theirs you left out and why, and how much is quoted.
+- Leave the original notes unchanged, and the page unpublished until they say yes. Rufus's standing preference is to ship: he writes notes to be published, so bring him a finished page and at most one real question.
