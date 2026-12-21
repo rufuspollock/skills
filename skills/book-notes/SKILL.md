@@ -12,7 +12,7 @@ metadata:
 
 Turn raw reading notes into a page worth reading. This is a pattern, not a template; [examples.md](examples.md) lists good pages and what each does best. Look at one or two before a first draft.
 
-"The reader" below is the person whose notes they are. The site's own rules (filenames, titles, tags, how drafts stay offline) are in its `AGENTS.md` and any conventions doc that links to. Read them first.
+"The reader" below is the person whose notes they are. The site's own rules (filenames, titles, tags, how drafts stay offline) are in its `AGENTS.md` and any conventions doc that links to. Read them first. If the site already has a page or stub for the book, update that file and keep its name and `created` date. If the site gives no rule for hiding drafts, on Flowershow add `publish: false`.
 
 ## Publish in stages
 
@@ -29,7 +29,7 @@ Early means short, not messy: tidy up at every stage.
 1. **Opening.** What they made of the book, its most interesting claim, a reservation if they had one, why it matters to them.
 2. **Summary.** The argument in a handful of claims. Skip it for a story, or if the headings already carry the argument.
 3. **My comments.** Agreements, objections, links to their other work.
-4. **Excerpts and commentary.** In book order, or by theme if the notes are. Per section: a heading that states the claim, the reader's reaction if there is one, then the quote.
+4. **Excerpts and commentary.** In book order, or by theme if the notes are. Per section: a heading that states the claim (chapter headings above are fine), the reader's reaction if there is one, then the quote.
 5. **Related pages** that are already live.
 
 One section, from raw note to page:
@@ -59,7 +59,7 @@ Note: 👍 so calorific efficiency cannot be the answer. ++state
 7. **Keep each comment with the passage it was written about.** Moving it to a similar quote changes what it means.
 8. **Choose excerpts** the reader reacted to, or that carry a step of the argument. The quote must show what its heading says. Check every strong reaction in the notes made it across.
 9. **Copy quotes by machine, not by retyping.** Mark cuts with `[...]`, and never cut the author's own qualification ("one likely explanation…").
-10. **Tidy up.** Remove private lines, notes to self, links into a private notebook and dictation errors. Check numbers against the quoted passage.
+10. **Tidy up.** Remove private lines, notes to self, links into a private notebook and dictation errors. Check facts and numbers in the reader's lines against the quoted passage. Fix clear slips and list them; if the notes contradict themselves, add a `[Confirm]`.
 
 ## Marks
 
@@ -75,8 +75,8 @@ Readers mark passages with emojis, `+1`s and hashtags. Use the site's own list i
 | ➰ | Aside | `#aside` |
 
 - Put the mark at the start of the comment and keep it on the page. A bare mark is fine; don't make up words to go with it.
-- Map a mark only when the line makes its meaning clear; otherwise leave it and ask. ❗ is the usual trap: on a doubtful claim it means 🚩, on a point that matters it means 🔥.
-- `++word`, `+word` and `#word` are topic tags for finding things in the notebook. Link the page if it exists, otherwise drop them.
+- Map a mark only when the line makes its meaning clear; otherwise leave it on the page and ask. ❗ is the usual trap: on a doubtful claim it means 🚩, on a point that matters it means 🔥.
+- `++word`, `+word` and `#word` are topic tags for finding things in the notebook. Link the page if it exists, otherwise drop them. Act on or drop `#todo` tags.
 
 ## Telling the voices apart
 
@@ -99,5 +99,5 @@ Default to a sentence or two per excerpt, well under half the page. Flag to the 
 
 - Read only the headings: do they tell the argument?
 - Trace every opinion to a line in the notes. This is where drafts go wrong most; for a full page, have a subagent check it against the notes.
-- Tell the reader: the stage, `[Confirm]` items, titles you drafted, facts you corrected, strong or sensitive material left out, and how much is quoted.
+- Tell the reader: the stage, `[Confirm]` items, titles you drafted, facts you corrected, strong or sensitive lines left out (including jokes about groups of people), and how much is quoted.
 - Leave the original notes unchanged, and the page unpublished until they say yes.
