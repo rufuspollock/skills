@@ -1,6 +1,6 @@
 ---
 name: research-note
-description: Use when writing a note or page about a person, thinker, researcher or field for a personal site or digital garden — from a quick stub (who they are, why they matter, links) up to a researched note that assesses their claims and evidence and why they are influential now. Covers picking the depth first, the question tree, separating results from theory from worldview, tiering evidence, fact-checking citations with a subagent, and finding and crediting a portrait. Not for writing an original argued essay.
+description: Use when writing a note or page about a person, thinker, researcher or field for a personal site or digital garden — from a quick stub (who they are, why they matter, links) up to a researched note that assesses their claims and evidence and why they are influential now. Covers picking the depth first, the question tree, separating results from theory from worldview, tiering evidence, fact-checking citations with a subagent, and finding and crediting a portrait. Not for writing an original argued essay, or for publishing someone's own notes on a book (use book-notes).
 license: Proprietary
 metadata:
   author: rgrp
@@ -16,6 +16,8 @@ real assessment. Decide which **before** doing any research.
 The site's own conventions (filenames, frontmatter, tags, status line, image
 folders, publishing) live in that repo's `AGENTS.md` / `docs/conventions.md`.
 Read them first; this skill doesn't repeat them.
+
+The `book-notes` skill covers notes on a single book or article. The difference is the source: here you research a person or field and weigh the evidence; there you edit what someone already wrote while reading, and add no research.
 
 ## 0. Pick the depth
 
