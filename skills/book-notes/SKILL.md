@@ -100,4 +100,5 @@ Default to a sentence or two per excerpt, well under half the page. Flag to the 
 - Read only the headings: do they tell the argument?
 - Trace every opinion to a line in the notes. This is where drafts go wrong most; for a full page, have a subagent check it against the notes.
 - Tell the reader: the stage, `[Confirm]` items, titles you drafted, facts you corrected, any line of theirs you left out and why, and how much is quoted.
-- Leave the original notes unchanged, and the page unpublished until they say yes. Rufus's standing preference is to ship: he writes notes to be published, so bring him a finished page and at most one real question.
+- Leave the text of the original notes unchanged, and the page unpublished until they say yes. Rufus's standing preference is to ship: he writes notes to be published, so bring him a finished page and at most one real question.
+- Once the page is live, mark the source note as done in its frontmatter, so it is clear what has been processed and where it went: `processed: YYYY-MM-DD` and `published_url: <page URL>`. (In Rufus's notebook `published` on a book is the book's year, so don't use it for this.)
