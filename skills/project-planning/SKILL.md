@@ -57,6 +57,7 @@ Recommend one in a line and start it on the owner's yes.
   ```
 
 - The rest run in this thread. If a skill isn't installed, read `https://raw.githubusercontent.com/rufuspollock/skills/main/skills/<name>/SKILL.md`.
+- **Critique every plan before showing it**, not only the SCQ. A fresh subagent on a strong model reads the plan, the signed-off SCQ and the owner's words, and answers: does this answer the question, what will go wrong, what can be cut, which claims have no evidence? Fix what holds up; tell the owner in one line what changed and where you disagree. Critique again after a substantial redraft. Skip it for a `natural-planning` quick plan.
 - **After every stage** add to the `Planning:` line. It is the only state: `Planning: brief (signed off 2026-12-06) > LTP (next, new thread)`.
 
 ## 4. Resume

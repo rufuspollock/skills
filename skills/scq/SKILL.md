@@ -37,7 +37,7 @@ Do steps 1–4 in the first reply, three sentences included. Gaps become asks, n
    - Is it one question, and would you know an answer if you saw one?
 
    If a test fails, the bullets or the question are wrong, not the wording: go back. These three sentences are the SCQ: they get signed off, and they open whatever follows (the task, the brief, the next method).
-5. **Write the file and sign off.** Show the three sentences and the criteria in chat and ask: "Is this the question? Anything to change?" Record the yes (date, who).
+5. **Critique, write the file and sign off.** First have a fresh subagent on a strong model critique the draft against [rubric.md](rubric.md), giving it the owner's own words; fix what holds up, and say in one line what changed. No subagents available: self-check and say so. Then show the three sentences and the criteria in chat and ask: "Is this the question? Anything to change?" Record the yes (date, who).
 6. **Say what comes next** in one line, from the kind of question. Then stop, unless asked to go on. (Running inside `project-planning`? It adds done-when and a first tree to the same sign-off, and its step 3 replaces this one.)
 
 | The question | Next |

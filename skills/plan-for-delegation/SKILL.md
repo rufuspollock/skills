@@ -246,6 +246,8 @@ For each leaf, draft a delegation spec:
 
 These are preliminary until the unresolved design decisions have been answered. A well-formed draft is useful shaping output; it is not evidence by itself that the task is ready for autonomous implementation.
 
+Before showing the specs, have a fresh subagent on a strong model critique them against the SCQ: could an agent run each one without asking, what will go wrong, what can be cut? Fix what holds up and say in one line what changed.
+
 ### 5. Ask one question
 
 After producing everything, ask exactly one question:
