@@ -1,6 +1,6 @@
 ---
 name: project-status-report
-description: Use when asked "where are we?", for a status overview, or for a launch-readiness check on a project planned with the Logical Thinking Process (a goal tree with critical success factors, and a transition plan) and tracked in Beads. Gathers status from the beads and checks it against the repo, then writes a short report — summary, a goal-tree table, one ASCII dependency graph per track, asks and decisions. Not for a daily task list or a changelog.
+description: Use when asked "where are we?", for a status overview, or for a launch-readiness check on a project planned with the Logical Thinking Process (a goal tree with critical success factors, and a transition plan) and tracked in Beads. Gathers status from the beads and checks it against the repo, then writes a short report — summary, a goal-tree table, one ASCII dependency graph per track, asks and decisions. Not for a daily task list, a changelog, or tracking several live agent sessions (conducting-parallel-sessions).
 license: Proprietary
 metadata:
   author: rgrp
