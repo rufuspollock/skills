@@ -1,6 +1,6 @@
 ---
 name: marketing-strategy
-description: Use when asked for a marketing strategy, "lightweight marketing strategy", campaign or launch plan, promotion or go-to-market plan, or a marketing or press pack, for a product, report, course, event, site or initiative; also when a launch keeps slipping or the drafts exist but nothing has been posted.
+description: Use when asked for a marketing strategy, "lightweight marketing strategy", campaign or launch plan, promotion or go-to-market plan, or a marketing or press pack, for a product, report, course, event, site or initiative; also when a launch keeps slipping or the drafts exist but nothing has been posted; or when listing the websites and social accounts a product or organisation owns.
 license: Proprietary
 metadata:
   author: rgrp
@@ -28,7 +28,7 @@ The pack is for others to reuse; the runbook is for us to execute. Keep them sep
    - the offer
    - the dates
    - what has been done, what is in flight and what is stuck
-   - the owned lists and accounts, with sizes
+   - the owned lists and accounts, with sizes (websites and accounts are listed in the marketing repo's `data/analytics/`; if there is no list yet, make one from [property-list.md](property-list.md))
    - past campaigns and how they did
    - the initiative's standing brief, if it has one (e.g. `docs/marketing-foundation.md`); read it rather than restating it
 
