@@ -40,6 +40,7 @@ Or clone the repo and symlink `skills/<name>` into `~/.claude/skills/` and `~/.a
 | [scq](skills/scq/SKILL.md) | Agree the question before working on the answer: sorts what you say into a situation, complication and question, distils it to three sentences you sign off, and can go on to a first question tree. *Draft.* |
 | [tool-evaluation](skills/tool-evaluation/SKILL.md) | Choose a tool or find alternatives to one: job stories, 3–5 weighted criteria, a scored shortlist with the current tool as baseline, one pick plus a backup, and a trial plan. From [Tool Evaluation](https://tao.rufuspollock.com/Tool+Evaluation). *Draft.* |
 | [voiceover-script](skills/voiceover-script/SKILL.md) | Write a script to be spoken aloud for an explainer, animation, video or talk: start from the speaker talking, ordinary examples, positive framing, no hedging, sentences joined for text-to-speech, captions with pictures not repeated text, approve the text before audio. Includes a worked before/after example. *Draft.* |
+| [writing-tweets](skills/writing-tweets/SKILL.md) | Write short social posts in the author's own voice: what to collect first, hook and shape, pictures, length by platform, threads, which model drafts and which judges, and how to score options. *Draft.* |
 
 ## Recipes
 
