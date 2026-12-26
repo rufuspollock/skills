@@ -16,6 +16,7 @@ People on X say one thing, clearly, with elbows. A post that weighs both sides r
 
 In our test the brief mattered more than the model. Pass all of this to whoever drafts:
 
+- **The author's own best sentence** about the thing, if they have said one. Use it nearly word for word: it has beaten what the models wrote.
 - **The one claim**, in a sentence. Two claims is two posts.
 - **The link** and **the picture** (a file, or what to make).
 - **Facts** with sources, and **hard rules** (what must not be said). If the piece is more than a few days old, check whether the news has moved on.
@@ -26,7 +27,7 @@ In our test the brief mattered more than the model. Pass all of this to whoever 
 
 Title, lead and nut graf, in miniature:
 
-1. **Hook:** the strongest fact, a bind or a scene. It opens on the world or the reader, never on the author.
+1. **Hook:** the strongest fact, a bind or a scene. It opens on the world or the reader, or on why the author did it if that reason is the hook.
 2. **The point:** what it means, taking a side.
 3. **One line of admin, last, as a fragment**, then the link: "Chapter 1, free:".
 
@@ -62,16 +63,18 @@ Sharp is not false. Take the side the evidence supports. Keep doubts out of the 
 
 ## Who drafts, who judges
 
-- **Routine post:** one strong model drafts 3 options from the full brief. Then a cut pass: remove words, add none.
-- **Important post (a launch):** two or three models draft from the same brief. A fresh agent of a different model judges blind, labels stripped and order shuffled. Ask it for cuts first; critics add qualifiers. Compare each revision with the one before.
+- **Plan:** Fable or Opus, if the post needs one: the claim, the facts, the angle.
+- **Draft:** Sonnet, 3–5 options from the full brief, each on a different angle. Then a cut pass: remove words, add none.
+- **Check:** another model checks the gates below, and nothing else.
+- **Choose:** the author. AI judges have twice misjudged this author's taste, so never drop an option, or recommend one, on an AI score alone.
 
-Default to Opus drafting and Fable judging, loosely. The evidence is thin: one topic, one run per model, AI judges only. Opus drafts scored highest and Fable did not favour its own; but on book blurbs an AI critic ranked Sonnet last and the author picked it. So show the best from each drafter, not only the judge's favourite, and let the author's picks overrule this.
+Show the options unlabelled and say who wrote each only after the author picks. Copy text and label from the drafter's file by script, not by hand. The evidence on models is thin: see `test-log.md`.
 
 ## Judging
 
 Gates first, pass or fail: **true** (every claim sourced), **fits** (counted), **no banned content**.
 
-Then 1–10 each, with one line of reason:
+Then questions for the author's own choice, not for an AI score:
 
 - **Voice:** would followers believe the author wrote it?
 - **Quick:** is the point in the first line?
@@ -80,11 +83,11 @@ Then 1–10 each, with one line of reason:
 
 ## Output
 
-Options side by side, one recommended with a one-line reason. For each post: text, character count, image file. Then the pushback list. Never post without the author's yes.
+Options side by side. For each post: text, character count, image file. Then the pushback list. Never post without the author's yes.
 
 ## Common mistakes
 
-- Opening "I've written…" or "I built…": strangers don't care yet. Keep it for email to friends.
+- Opening on the bare announcement ("I've written…", "I built…"). "I wrote a novel because…" works: the reason is the hook.
 - A seminar question as the hook, or weighing both sides.
 - The strongest fact buried mid-sentence.
 - A plot summary where one detail would do.
