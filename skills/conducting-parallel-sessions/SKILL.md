@@ -25,7 +25,7 @@ The user reads **this session only**. The conductor starts the others, watches t
 Post it in chat about every half hour, and sooner when something is ready, stuck or needs a decision. Between boards, one or two lines on what moved.
 
 ```
-PROJECT BOARD  26 Dec 16:50      ● done   ◐ now   ○ to do
+PROJECT BOARD  26 Dec 16:50      ✔ live, checked   ● done   ◐ now   ○ to do
 
                           Plan  Build  Review  Tests  Merge
 NEEDS YOU
@@ -36,11 +36,16 @@ IN FINAL TESTS, then I merge
 
 STARTED
   Database fix             ◐     ○      ○       ○      ○
+
+LIVE TODAY
+  Custom 404 page          ●     ●      ●       ●      ✔   checked live
+  Site-claiming fix        ●     ●      ●       ●      ●   merged, not checked yet
 ```
 
 - **One row per thing the user would merge or decide on**, not per session. One session may own three rows.
 - **Columns are the pipeline stages**, the same for every row. Use `-` where a stage doesn't apply.
 - **Group by what happens next**: Needs you, In final tests, Started, Merged today. Put what needs the user first, unless they asked what has landed.
+- **Finished items keep their full row**, every stage filled in, with ✔ in the last column once checked on the live site. Never squash them into one line of names.
 - **Plain feature names**, then the PR number, then one or two words on the risk ("database", "billing", "conflicts").
 - **Under it, only what needs saying**, then at most three asks, each with a recommendation and what happens otherwise.
 
