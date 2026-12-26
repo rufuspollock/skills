@@ -65,7 +65,7 @@ Sharp is not false. Take the side the evidence supports. Keep doubts out of the 
 - **Routine post:** one strong model drafts 3 options from the full brief. Then a cut pass: remove words, add none.
 - **Important post (a launch):** two or three models draft from the same brief. A fresh agent of a different model judges blind, labels stripped and order shuffled. Ask it for cuts first; critics add qualifiers. Compare each revision with the one before.
 
-Default to Opus drafting and Fable judging, loosely. The evidence is thin: one topic, one run per model, AI judges only. Opus drafts scored highest and Fable did not favour its own; but on book blurbs the author himself picked Sonnet. Record the author's picks and let them overrule this.
+Default to Opus drafting and Fable judging, loosely. The evidence is thin: one topic, one run per model, AI judges only. Opus drafts scored highest and Fable did not favour its own; but on book blurbs an AI critic ranked Sonnet last and the author picked it. So show the best from each drafter, not only the judge's favourite, and let the author's picks overrule this.
 
 ## Judging
 
