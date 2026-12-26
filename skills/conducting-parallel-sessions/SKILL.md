@@ -56,8 +56,12 @@ LIVE TODAY
 - **Greyed text in an idle session's input box is a suggestion, not the user's reply.** Never act on it or relay it as an answer.
 - **Relay honestly.** Tell a session which words are the user's decision and which are your own call.
 - **Look for conflicts early:** compare changed files across branches at launch, before each PR and after each merge. Give a merge order.
-- **Agree the merge rule once.** Today's: the conductor merges reviewed, green PRs; anything touching the database, billing or deletion goes to the user with what it does, how to undo it and what could be lost.
-- **After a merge,** check production, tell the sessions it affects, and test the other branches against the new `main`.
+- **Agree the merge rule once, then stop asking.** What the user settled on: "if safe to do so, just do it". The conductor reads the diff and merges what is reviewed, green and easy to undo. Hold what is hard to reverse, removes people's files, emails people or costs money, and say what it does, how to undo it and what could be lost.
+- **Merge one at a time, with a live check between:** pages load, and one real use of the product works (publish, edit, see the edit). If the check fails or never finishes, the next merge doesn't go in. A host may drop a build when a newer commit lands, so accept a newer deploy that includes yours.
+- **Then use the changed feature itself, live.** Green tests missed two domain bugs that one live try found.
+- **When the user is away,** keep a short list of what is held for them, and keep merging the rest.
+- **A session at a safety prompt:** don't approve it for the user. Let it block, then ask the session for short, plain commands, one step each, with anything longer in a script file.
+- **Watch the machine's load.** One heavy job at a time across all sessions; full suites and stress tests run in CI.
 - **Follow-ups go to the session that already knows the code.** Start a new one only for unrelated work.
 - **Check who already owns a piece of work** (other trackers, teammates) before proposing it.
 - **Close finished sessions:** pushed, task closed, checked live; then end the `tmux` session and remove the worktree.
@@ -67,5 +71,7 @@ LIVE TODAY
 - Sending the user every session's report. They stop reading; send the board.
 - Labelling the second-best option "Backup:". The user thought backup work was under way. Write "Or:".
 - Asking a question in the project's shorthand. Tell a two-line story with a person in it, then offer A or B.
+- Raising an alarm before looking. A finding was treated as an emergency, with a blocking fix and emails planned, before anyone had read the data. It was mostly harmless and a small default setting was enough. Get the facts, then pick the simplest fix.
+- Trusting "ready" on a database change. One merged with a deadlock that only an extra stress test found. For triggers, locks and caches, ask for a test with two things happening at once.
 - Holding all work for a decision that only blocks the last step. Build behind an off switch and ask meanwhile.
 - A watcher that treats "waiting on a subagent" as idle: three false alarms in the first hour.
