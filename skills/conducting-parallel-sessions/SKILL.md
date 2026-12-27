@@ -70,7 +70,7 @@ LIVE TODAY
 
 - Sending the user every session's report. They stop reading; send the board.
 - Labelling the second-best option "Backup:". The user thought backup work was under way. Write "Or:".
-- Asking a question in the project's shorthand. Tell a two-line story with a person in it, then offer A or B.
+- Asking a question in the project's shorthand, or by PR number alone. Under each ask, add a sub-bullet: what it is, who it affects, what happens on yes. Tell it as a two-line story with a person in it, then offer A or B. See [reply shape](../../docs/reply-shape.md).
 - Raising an alarm before looking. A finding was treated as an emergency, with a blocking fix and emails planned, before anyone had read the data. It was mostly harmless and a small default setting was enough. Get the facts, then pick the simplest fix.
 - Trusting "ready" on a database change. One merged with a deadlock that only an extra stress test found. For triggers, locks and caches, ask for a test with two things happening at once.
 - Holding all work for a decision that only blocks the last step. Build behind an off switch and ask meanwhile.
