@@ -15,10 +15,10 @@ The user reads **this session only**. The conductor starts the others, watches t
 ## Start
 
 1. **One task per session, with a written goal and done-check** in the task tracker. Put the rules every session shares in one text and append it to each brief.
-2. **Own worktree, own branch, own `tmux` session** named `<project>-<track>`, with Remote Control on. Give the user the links once.
+2. **Own worktree, own branch, own `hc` terminal** named `<project>-<track>`, with Remote Control on (`hc run --bg --no-parent --name … --cwd … claude --remote-control …`; manual: `hc --skill`). Give the user the links once.
 3. **Say where a session must stop:** real money, production data, DNS, new permissions, paid services, anything that can't be undone. Everything else it decides itself, builds, and notes.
 4. **Same pipeline for all:** plan → critique by a strong model → build → adversarial review by an agent that didn't write it → conflict check → PR and full tests → merge.
-5. **Start the watcher in the same turn:** run [watch-sessions.sh](watch-sessions.sh) under Monitor. It reports a session that goes idle or ends, a merge on `main`, and a half-hour tick. Re-arm it each time it expires.
+5. **Start the watcher in the same turn:** run [watch-sessions.sh](watch-sessions.sh) under Monitor. It reports a session that goes idle or ends, a merge on `main`, and a half-hour tick. Re-arm it each time it expires. It watches `tmux` sessions only; for one in `hc`, run `hc wait <name>` in the background.
 
 ## The board
 
@@ -64,7 +64,7 @@ LIVE TODAY
 - **Watch the machine's load.** One heavy job at a time across all sessions; full suites and stress tests run in CI.
 - **Follow-ups go to the session that already knows the code.** Start a new one only for unrelated work.
 - **Check who already owns a piece of work** (other trackers, teammates) before proposing it.
-- **Close finished sessions:** pushed, task closed, checked live; then end the `tmux` session and remove the worktree.
+- **Close finished sessions:** pushed, task closed, checked live; then `hc kill` the session and remove the worktree.
 
 ## Mistakes seen
 
