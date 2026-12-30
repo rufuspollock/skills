@@ -57,6 +57,19 @@ Count, don't guess. Limits change: if unsure, check the platform's help page.
 
 Offer the single post first. In a thread, each post makes one point and stands alone; the strongest goes first.
 
+## Sharing a quote or a picture (card, chart, screenshot)
+
+From the LeafDesk quote-card post (2026-12-30), which took four rounds:
+
+- **The text never says what the picture says.** "A passage… and my doubt about it" describes the card; the reader can see the card. Say the thing the passage claims, as a hook: "How violent were people before there were states? Acemoglu and Robinson say: read the skeletons."
+- **A hook question, then the claim in a few words**, beats "I've been reading X and this passage stopped me" (filler that sounds made by AI).
+- **The author's own comment on the card stays on the card.** Don't repeat a doubt or caveat in the post ("I'm not sure it fits current evidence").
+- **One closing line of credit is fine**: "Made with LeafDesk, the reader I'm building."
+- **Link in a reply, not the first post**: a second post with a one-line blurb (from the site's own description) and the link, no picture, so the preview shows.
+- **Instagram**: the portrait image (4:5, 1080×1350, JPEG) and the same text as the first post, no link.
+- **Rufus's personal posts go through Zernio** (`ZERNIO_RUFUS_API_KEY`, API at https://zernio.com/api/v1: `media/presign`, then `posts` with `platformSpecificData.threadItems` for an X thread). Not Riverside, which is Life Itself's.
+- **Ship fast**: give 2–3 short options at once, take the pick, post. Don't spend rounds on drafts.
+
 ## Honest, not hedged
 
 Sharp is not false. Take the side the evidence supports. Keep doubts out of the post and give them to the author under **If someone pushes back**: each claim, its source, its weak spot.
