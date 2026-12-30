@@ -68,6 +68,7 @@ From the LeafDesk quote-card post (2026-12-30), which took four rounds:
 - **Link in a reply, not the first post**: a second post with a one-line blurb (from the site's own description) and the link, no picture, so the preview shows.
 - **Instagram**: the portrait image (4:5, 1080×1350, JPEG) and the same text as the first post, no link.
 - **Rufus's personal posts go through Zernio** (`ZERNIO_RUFUS_API_KEY`, API at https://zernio.com/api/v1: `media/presign`, then `posts` with `platformSpecificData.threadItems` for an X thread). Not Riverside, which is Life Itself's.
+- **Post the real picture, the one the author made**: for LeafDesk, a card copied from the app off their own highlight (the long quote cut with "…", their note). Never a design-harness or sample render with a shorter quote. Show the exact image file in the approval ask.
 - **Ship fast**: give 2–3 short options at once, take the pick, post. Don't spend rounds on drafts.
 
 ## Honest, not hedged
