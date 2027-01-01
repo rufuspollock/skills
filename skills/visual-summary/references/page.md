@@ -1,6 +1,6 @@
 # When the visual summary is a page
 
-Readable in two minutes on a phone by someone who hasn't followed the work. Aim for one screen of picture and at most about 300 words.
+Readable in two minutes on a phone by someone who hasn't followed the work. Make it quickly. Aim for one screen of picture and at most about 300 words.
 
 ## Order
 

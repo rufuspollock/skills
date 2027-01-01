@@ -20,7 +20,13 @@ Words outside the sketch, all counted by the same script, for the two cases run 
 
 ## Not tested
 
-- The last edits: the rule for table cells, and clearer wording on when to offer a page.
-- Whether Rufus prefers the results: he hasn't compared them yet.
+- The rule for table cells.
 - Loading in a real session, or whether agents reach for a page too early over a long one.
-- The page rules, apart from one run.
+- The page rules, apart from two runs.
+- Triggering since status was taken out of the description.
+
+## 2 January 2027
+
+Rufus on the clean-up drawn in ASCII: he preferred the page he had been given for the same job before. So a big proposal or plan now goes straight to a page, and a sketch is for smaller things. He also wants status ("where things are at") kept as a separate skill, so it was taken out; see [docs/summaries.md](../../docs/summaries.md).
+
+One run of the clean-up case with the new rule: a page of 216 words, no sketch beside it, and a reply with the link and one question.
