@@ -33,11 +33,9 @@ Every piece has all three, at every length.
 
 After that: what happened next, in order, and an ending.
 
-> **Hook.** "I am very aware. It is another drug we are on."
+> **Hook.** "I am very aware . . . it is another drug we r on."
 > **Lead.** It was April 2008. A colleague had emailed a senior executive at Lehman Brothers to ask whether he knew how the bank was making its debts look smaller.
 > **Nut graf.** Five months later Lehman went under, in the largest bankruptcy in history. Within weeks the world's banks needed rescuing, and millions of people would lose their jobs and homes.
-
-(The quotation is tidied here to show the shape. In a real piece, quote exactly.)
 
 ## By length
 
